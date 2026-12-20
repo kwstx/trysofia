@@ -431,8 +431,170 @@
         </div>
       </div>
     </section>
+
+    <!-- Fifth Section: Common Questions (FAQ) -->
+    <section class="faq-section" id="faq" aria-labelledby="faqTitle">
+      <div class="faq-header">
+        <div class="steps-pill faq-pill" aria-hidden="true">
+          <span class="steps-pill-num">005</span>
+          <span class="steps-pill-dot"></span>
+          <span class="steps-pill-label">FAQS</span>
+        </div>
+        <h2 class="faq-title" id="faqTitle">Common Questions</h2>
+      </div>
+
+      <div class="faq-list" id="faqList">
+        <!-- Item 1 -->
+        <article class="faq-item">
+          <button
+            class="faq-trigger"
+            type="button"
+            aria-expanded="false"
+            aria-controls="faq-panel-1"
+            id="faq-btn-1"
+          >
+            <span class="faq-index" aria-hidden="true">1</span>
+            <span class="faq-question">What platforms and use cases work with Ready?</span>
+            <span class="faq-toggle-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M7 2.2V11.8M2.2 7H11.8" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+              </svg>
+            </span>
+          </button>
+          <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
+            <div class="faq-panel-inner">
+              <div class="faq-answer">
+                <p>Ready is built for SaaS products, CRMs, marketplaces, and vertical software platforms that send SMS, MMS, or iMessage on behalf of their customers.</p>
+                <p>Whether you power appointment reminders, two-way customer inbox threads, or automated workflow alerts, each customer gets an isolated sub-account, dedicated numbers, and full delivery webhooks under one API key.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 2 (Expanded by default) -->
+        <article class="faq-item is-open">
+          <button
+            class="faq-trigger"
+            type="button"
+            aria-expanded="true"
+            aria-controls="faq-panel-2"
+            id="faq-btn-2"
+          >
+            <span class="faq-index" aria-hidden="true">2</span>
+            <span class="faq-question">How long does implementation take?</span>
+            <span class="faq-toggle-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M7 2.2V11.8M2.2 7H11.8" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+              </svg>
+            </span>
+          </button>
+          <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2">
+            <div class="faq-panel-inner">
+              <div class="faq-answer">
+                <p>Most teams send their first test message in our sandbox within minutes, and carrier approvals typically take 1 to 14 days.</p>
+                <p>New local numbers can be provisioned the same day — so you can integrate sub-accounts, webhooks, and compliance checks right away.</p>
+                <p>If you are porting existing customer numbers, ports usually complete in 1 to 3 weeks while your numbers keep working without any downtime.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 3 -->
+        <article class="faq-item">
+          <button
+            class="faq-trigger"
+            type="button"
+            aria-expanded="false"
+            aria-controls="faq-panel-3"
+            id="faq-btn-3"
+          >
+            <span class="faq-index" aria-hidden="true">3</span>
+            <span class="faq-question">Do we need to handle 10DLC registration ourselves?</span>
+            <span class="faq-toggle-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M7 2.2V11.8M2.2 7H11.8" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+              </svg>
+            </span>
+          </button>
+          <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3">
+            <div class="faq-panel-inner">
+              <div class="faq-answer">
+                <p>No. One API call submits each customer's business details, and we write and file the brand and campaign paperwork for you.</p>
+                <p>Over 95% of registrations are approved on the first pass, and we refund 100% of the priority fee if the carriers reject a brand.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 4 -->
+        <article class="faq-item">
+          <button
+            class="faq-trigger"
+            type="button"
+            aria-expanded="false"
+            aria-controls="faq-panel-4"
+            id="faq-btn-4"
+          >
+            <span class="faq-index" aria-hidden="true">4</span>
+            <span class="faq-question">How does Ready keep texting compliant and secure?</span>
+            <span class="faq-toggle-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M7 2.2V11.8M2.2 7H11.8" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+              </svg>
+            </span>
+          </button>
+          <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4">
+            <div class="faq-panel-inner">
+              <div class="faq-answer">
+                <p>Every outbound message is automatically checked for opt-outs, known landlines, and recipient quiet hours before it hits the carrier network.</p>
+                <p>You can also enable TCPA litigator and Do Not Call list scrubbing per sub-account, with full audit logs and signed webhook verification.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 5 -->
+        <article class="faq-item">
+          <button
+            class="faq-trigger"
+            type="button"
+            aria-expanded="false"
+            aria-controls="faq-panel-5"
+            id="faq-btn-5"
+          >
+            <span class="faq-index" aria-hidden="true">5</span>
+            <span class="faq-question">How does customer billing through Stripe work?</span>
+            <span class="faq-toggle-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M7 2.2V11.8M2.2 7H11.8" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" />
+              </svg>
+            </span>
+          </button>
+          <div class="faq-panel" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5">
+            <div class="faq-panel-inner">
+              <div class="faq-answer">
+                <p>Ready meters usage per customer sub-account and syncs billable segments, numbers, and registrations directly into your Stripe account.</p>
+                <p>Set your own margins or bundle texting into your existing SaaS plans without building custom telecom billing infrastructure.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="faq-footer">
+        <p class="faq-footer-label">Have any other questions?</p>
+        <a href="#start" class="faq-contact-link">
+          <span class="faq-contact-text">Contact Us</span>
+          <span class="faq-contact-arrow" aria-hidden="true">
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
+              <path d="M2.5 6H9.5M6.5 3L9.5 6L6.5 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </a>
+      </div>
+    </section>
   </main>
 
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

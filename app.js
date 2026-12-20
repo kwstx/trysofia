@@ -1598,12 +1598,45 @@ res = httpx.post(
   }
 
   /* ========================================================================
-     5. Boot
+     5. Interactive FAQ Accordion
+     ======================================================================== */
+  function initFaqAccordion() {
+    const list = document.getElementById('faqList');
+    if (!list) return;
+
+    const items = Array.from(list.querySelectorAll('.faq-item'));
+
+    items.forEach((item) => {
+      const trigger = item.querySelector('.faq-trigger');
+      if (!trigger) return;
+
+      trigger.addEventListener('click', () => {
+        const isOpen = item.classList.contains('is-open');
+
+        // Close all items first (single-open accordion)
+        items.forEach((other) => {
+          other.classList.remove('is-open');
+          const otherTrigger = other.querySelector('.faq-trigger');
+          if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
+        });
+
+        // Open clicked item if it wasn't already open
+        if (!isOpen) {
+          item.classList.add('is-open');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  }
+
+  /* ========================================================================
+     6. Boot
      ======================================================================== */
   function start() {
     initPlayground();
     initExplorer();
     initStepsTimeline();
+    initFaqAccordion();
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
     requestAnimationFrame(renderDots);
