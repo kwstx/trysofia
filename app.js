@@ -42,6 +42,7 @@
       for (let c = 0; c < cols; c++) {
         const bx = offsetX + c * SPACING;
         const by = offsetY + r * SPACING;
+        const seed = Math.abs(Math.sin(r * 127.1 + c * 311.7) * 43758.5453) % 1;
         dots.push({
           bx,
           by,
@@ -52,6 +53,8 @@
           heat: 0,
           ambient: 0,
           ambientDir: 0,
+          glyph: seed < 0.5 ? '0' : '#',
+          shimmerTimer: 0,
           col: c,
           row: r,
         });
@@ -253,42 +256,49 @@
 
       // Smooth heat decay (leaves a gentle emerald trail)
       if (targetHeat > d.heat) {
+        if (targetHeat > 0.45 && d.shimmerTimer <= 0 && Math.random() < 0.2) {
+          d.shimmerTimer = 14;
+        }
         d.heat += (targetHeat - d.heat) * 0.36;
       } else {
         d.heat *= 0.935;
+      }
+
+      if (d.shimmerTimer > 0) {
+        d.shimmerTimer--;
       }
 
       const energy = Math.max(d.heat, d.ambient);
       const px = d.bx + d.dx;
       const py = d.by + d.dy;
 
-      // Fade the dot matrix smoothly to pure black before the second section begins
+      // Fade the glyph matrix smoothly to pure black before the second section begins
       const verticalFade = d.by < 560 ? 1 : Math.max(0, 1 - (d.by - 560) / Math.max(120, height - 560));
+      if (verticalFade <= 0.01 && energy <= 0.04) continue;
+
+      const ch = d.shimmerTimer > 0 ? (d.glyph === '0' ? '#' : '0') : d.glyph;
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
 
       if (energy > 0.04) {
-        // Soft emerald LED glow halo for lit dots
-        const haloR = 2.8 + energy * 5.2;
-        ctx.fillStyle = `rgba(74, 222, 128, ${(energy * 0.15).toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(px, py, haloR, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Crisp illuminated dot core
-        const r = 1.05 + energy * 1.2;
-        ctx.fillStyle = `rgba(94, 234, 138, ${(0.28 + energy * 0.72).toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(px, py, r, 0, Math.PI * 2);
-        ctx.fill();
+        // Crisp illuminated emerald 0 / # glyph with subtle glow (no round dot disc)
+        const fontSize = (10.5 + energy * 3.2).toFixed(1);
+        ctx.font = `600 ${fontSize}px "JetBrains Mono", ui-monospace, Consolas, monospace`;
+        ctx.shadowColor = `rgba(74, 222, 128, ${(energy * 0.75).toFixed(3)})`;
+        ctx.shadowBlur = 4 + energy * 10;
+        ctx.fillStyle = `rgba(94, 234, 138, ${(0.3 + energy * 0.7).toFixed(3)})`;
+        ctx.fillText(ch, px, py);
+        ctx.shadowBlur = 0;
 
         if (d.heat > 0.22) {
           hotDots.push({ x: px, y: py, e: d.heat });
         }
       } else {
-        // Subtle resting dot matching the dark matrix in Screenshot 1
-        ctx.fillStyle = `rgba(255, 255, 255, ${(0.095 * verticalFade).toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(px, py, 1.0, 0, Math.PI * 2);
-        ctx.fill();
+        // Subtle resting 0 / # glyph matching the minimalist dark matrix
+        ctx.font = '500 10px "JetBrains Mono", ui-monospace, Consolas, monospace';
+        ctx.fillStyle = `rgba(255, 255, 255, ${(0.11 * verticalFade).toFixed(3)})`;
+        ctx.fillText(ch, px, py);
       }
     }
 
