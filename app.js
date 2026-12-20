@@ -11,6 +11,7 @@
   const canvas = document.getElementById('dotMatrixCanvas');
   const ctx = canvas.getContext('2d');
   const frameEl = document.getElementById('pageFrame');
+  const suiteSectionEl = document.getElementById('api-reference');
   const cardGlowEl = document.getElementById('cardGlow');
 
   let width = 0;
@@ -56,31 +57,18 @@
         });
       }
     }
-
-    // Seed the signature glowing emerald dot on the left-mid hero (matching Screenshot 1)
-    const targetX = width * 0.085;
-    const targetY = 286;
-    let closest = null;
-    let minD = Infinity;
-    for (let i = 0; i < dots.length; i++) {
-      const d = Math.hypot(dots[i].bx - targetX, dots[i].by - targetY);
-      if (d < minD) {
-        minD = d;
-        closest = dots[i];
-      }
-    }
-    if (closest) {
-      closest.pinnedHero = true;
-      closest.ambient = 1.0;
-    }
   }
 
   function resizeCanvas() {
     const rect = frameEl.getBoundingClientRect();
     width = Math.max(320, Math.round(rect.width));
-    height = Math.max(600, Math.round(rect.height));
+    // Restrict the interactive dot-matrix canvas strictly to the top hero landing section,
+    // leaving the second section underneath on a still pure-black background.
+    const cutoffY = suiteSectionEl ? suiteSectionEl.offsetTop - 24 : rect.height;
+    height = Math.max(600, Math.round(cutoffY));
     dpr = Math.min(window.devicePixelRatio || 1, 2);
 
+    canvas.style.height = `${height}px`;
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -98,9 +86,9 @@
     }
     pointer.targetX = nx;
     pointer.targetY = ny;
-    pointer.active = nx >= -80 && nx <= width + 80 && ny >= -80 && ny <= height + 80;
+    pointer.active = nx >= -80 && nx <= width + 80 && ny >= -80 && ny <= height + 40;
 
-    // Subtle interactive emerald underglow shift on the code card
+    // Subtle interactive emerald underglow shift on the hero code card only
     if (cardGlowEl) {
       const cardRect = cardGlowEl.parentElement.getBoundingClientRect();
       const relX = ((clientX - cardRect.left) / Math.max(1, cardRect.width)) * 100;
@@ -121,12 +109,14 @@
   });
 
   frameEl.addEventListener('pointerdown', (e) => {
-    // Only spawn background ripple if clicking outside buttons/links/inputs
-    if (e.target.closest('button, a, pre, code')) return;
+    // Only spawn background ripple in the top hero dot-matrix region
+    if (e.target.closest('button, a, pre, code, .api-suite-section')) return;
     const rect = frameEl.getBoundingClientRect();
+    const ry = e.clientY - rect.top;
+    if (ry > height) return;
     ripples.push({
       x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
+      y: ry,
       radius: 8,
       maxRadius: 340,
       strength: 1.0,
@@ -152,7 +142,7 @@
 
     // Occasionally trigger a subtle autonomous green ping in the hero grid
     if (tick % 65 === 0 && dots.length > 0) {
-      const heroDots = dots.filter((d) => d.by < 560 && !d.pinnedHero);
+      const heroDots = dots.filter((d) => d.by < 560);
       if (heroDots.length > 0) {
         const pick = heroDots[Math.floor(Math.random() * heroDots.length)];
         if (pick.ambient <= 0.05) {
@@ -202,9 +192,7 @@
       const d = dots[i];
 
       // Ambient ping animation
-      if (d.pinnedHero) {
-        d.ambient = 0.82 + 0.18 * Math.sin(tick * 0.045);
-      } else if (d.ambientDir === 1) {
+      if (d.ambientDir === 1) {
         d.ambient += 0.03;
         if (d.ambient >= 0.85) d.ambientDir = -1;
       } else if (d.ambientDir === -1) {
@@ -274,9 +262,8 @@
       const px = d.bx + d.dx;
       const py = d.by + d.dy;
 
-      // Vertical fade down the page so the dot matrix is crispest in the hero
-      // and subtly recedes beside the code card
-      const verticalFade = d.by < 580 ? 1 : Math.max(0.28, 1 - (d.by - 580) / 500);
+      // Fade the dot matrix smoothly to pure black before the second section begins
+      const verticalFade = d.by < 560 ? 1 : Math.max(0, 1 - (d.by - 560) / Math.max(120, height - 560));
 
       if (energy > 0.04) {
         // Soft emerald LED glow halo for lit dots
@@ -695,10 +682,785 @@ res = httpx.post(
   }
 
   /* ========================================================================
-     3. Boot
+     3. Second Section: Everything you need to text, in one API.
+     ======================================================================== */
+  const EXPLORER_DATA = {
+    messages: {
+      tabs: [
+        { id: 'sms', label: 'SMS' },
+        { id: 'mms', label: 'MMS' },
+        { id: 'imessage', label: 'iMessage' },
+        { id: 'bulk', label: 'Bulk' },
+        { id: 'calls', label: 'Calls' },
+        { id: 'replies', label: 'Replies' },
+        { id: 'whatsapp', label: 'WhatsApp', soon: true },
+        { id: 'tollfree', label: 'Toll-free', soon: true },
+        { id: 'shortcode', label: 'Short code', soon: true },
+        { id: 'rcs', label: 'RCS', soon: true },
+      ],
+      endpoints: {
+        sms: {
+          method: 'POST',
+          path: '/v1/messages',
+          status: '200',
+          node: {
+            html: `<span class="tk-kw">const</span> <span class="tk-id">key</span> <span class="tk-op">=</span> <span class="tk-id">crypto.randomUUID</span><span class="tk-op">();</span> <span class="tk-cm">// make it once; reuse it if you retry</span>
+<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span>
+  <span class="tk-str">"https://api.tryready.com/v1/messages"</span><span class="tk-op">,</span>
+  <span class="tk-op">{</span>
+    <span class="tk-id">method</span><span class="tk-op">:</span> <span class="tk-str">"POST"</span><span class="tk-op">,</span>
+    <span class="tk-id">headers</span><span class="tk-op">: {</span>
+      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+      <span class="tk-key">"Idempotency-Key"</span><span class="tk-op">:</span> <span class="tk-id">key</span><span class="tk-op">,</span>
+      <span class="tk-key">"X-Sub-Account-Id"</span><span class="tk-op">:</span> <span class="tk-str">"5120"</span><span class="tk-op">,</span>
+      <span class="tk-key">"Content-Type"</span><span class="tk-op">:</span> <span class="tk-str">"application/json"</span><span class="tk-op">,</span>
+    <span class="tk-op">},</span>
+    <span class="tk-id">signal</span><span class="tk-op">:</span> <span class="tk-id">AbortSignal.timeout</span><span class="tk-op">(</span><span class="tk-num">35000</span><span class="tk-op">),</span>
+    <span class="tk-id">body</span><span class="tk-op">:</span> <span class="tk-id">JSON.stringify</span><span class="tk-op">({</span>
+      <span class="tk-id">to</span><span class="tk-op">:</span> <span class="tk-str">"+12125550199"</span><span class="tk-op">,</span>
+      <span class="tk-id">body</span><span class="tk-op">:</span> <span class="tk-str">"Your order #1042 has shipped."</span><span class="tk-op">,</span>
+      <span class="tk-id">consent_attested</span><span class="tk-op">:</span> <span class="tk-bool">true</span><span class="tk-op">,</span>
+    <span class="tk-op">}),</span>
+  <span class="tk-op">},</span>
+<span class="tk-op">);</span>`,
+            raw: `const key = crypto.randomUUID(); // make it once; reuse it if you retry
+const res = await fetch(
+  "https://api.tryready.com/v1/messages",
+  {
+    method: "POST",
+    headers: {
+      "X-API-Key": process.env.READY_API_KEY,
+      "Idempotency-Key": key,
+      "X-Sub-Account-Id": "5120",
+      "Content-Type": "application/json",
+    },
+    signal: AbortSignal.timeout(35000),
+    body: JSON.stringify({
+      to: "+12125550199",
+      body: "Your order #1042 has shipped.",
+      consent_attested: true,
+    }),
+  },
+);`,
+          },
+          curl: {
+            html: `<span class="tk-id">curl</span> <span class="tk-op">-X</span> <span class="tk-str">POST</span> <span class="tk-str">"https://api.tryready.com/v1/messages"</span> <span class="tk-op">\\</span>
+  <span class="tk-op">-H</span> <span class="tk-str">"X-API-Key: $READY_API_KEY"</span> <span class="tk-op">\\</span>
+  <span class="tk-op">-H</span> <span class="tk-str">"X-Sub-Account-Id: 5120"</span> <span class="tk-op">\\</span>
+  <span class="tk-op">-H</span> <span class="tk-str">"Content-Type: application/json"</span> <span class="tk-op">\\</span>
+  <span class="tk-op">-d</span> <span class="tk-op">'{</span>
+    <span class="tk-key">"to"</span><span class="tk-op">:</span> <span class="tk-str">"+12125550199"</span><span class="tk-op">,</span>
+    <span class="tk-key">"body"</span><span class="tk-op">:</span> <span class="tk-str">"Your order #1042 has shipped."</span><span class="tk-op">,</span>
+    <span class="tk-key">"consent_attested"</span><span class="tk-op">:</span> <span class="tk-bool">true</span>
+  <span class="tk-op">}'</span>`,
+            raw: `curl -X POST "https://api.tryready.com/v1/messages" \\
+  -H "X-API-Key: $READY_API_KEY" \\
+  -H "X-Sub-Account-Id: 5120" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "to": "+12125550199",
+    "body": "Your order #1042 has shipped.",
+    "consent_attested": true
+  }'`,
+          },
+          python: {
+            html: `<span class="tk-kw">import</span> <span class="tk-id">os, uuid, httpx</span>
+
+<span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-id">httpx.post</span><span class="tk-op">(</span>
+    <span class="tk-str">"https://api.tryready.com/v1/messages"</span><span class="tk-op">,</span>
+    <span class="tk-id">headers</span><span class="tk-op">={</span>
+        <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">os.environ</span><span class="tk-op">[</span><span class="tk-str">"READY_API_KEY"</span><span class="tk-op">],</span>
+        <span class="tk-key">"Idempotency-Key"</span><span class="tk-op">:</span> <span class="tk-id">str</span><span class="tk-op">(</span><span class="tk-id">uuid.uuid4</span><span class="tk-op">()),</span>
+        <span class="tk-key">"X-Sub-Account-Id"</span><span class="tk-op">:</span> <span class="tk-str">"5120"</span><span class="tk-op">,</span>
+    <span class="tk-op">},</span>
+    <span class="tk-id">json</span><span class="tk-op">={</span>
+        <span class="tk-key">"to"</span><span class="tk-op">:</span> <span class="tk-str">"+12125550199"</span><span class="tk-op">,</span>
+        <span class="tk-key">"body"</span><span class="tk-op">:</span> <span class="tk-str">"Your order #1042 has shipped."</span><span class="tk-op">,</span>
+        <span class="tk-key">"consent_attested"</span><span class="tk-op">:</span> <span class="tk-bool">True</span><span class="tk-op">,</span>
+    <span class="tk-op">},</span>
+<span class="tk-op">)</span>`,
+            raw: `import os, uuid, httpx
+
+res = httpx.post(
+    "https://api.tryready.com/v1/messages",
+    headers={
+        "X-API-Key": os.environ["READY_API_KEY"],
+        "Idempotency-Key": str(uuid.uuid4()),
+        "X-Sub-Account-Id": "5120",
+    },
+    json={
+        "to": "+12125550199",
+        "body": "Your order #1042 has shipped.",
+        "consent_attested": True,
+    },
+)`,
+          },
+          response: `<span class="tk-op">{</span>
+  <span class="tk-key">"success"</span><span class="tk-op">:</span> <span class="tk-bool">true</span><span class="tk-op">,</span>
+  <span class="tk-key">"data"</span><span class="tk-op">: {</span>
+    <span class="tk-key">"message_id"</span><span class="tk-op">:</span> <span class="tk-str">"179088672338905475132359"</span><span class="tk-op">,</span>
+    <span class="tk-key">"status"</span><span class="tk-op">:</span> <span class="tk-str">"queued"</span>
+  <span class="tk-op">}</span>
+<span class="tk-op">}</span>`,
+        },
+        mms: {
+          method: 'POST',
+          path: '/v1/messages',
+          status: '200',
+          node: {
+            html: `<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span>
+  <span class="tk-str">"https://api.tryready.com/v1/messages"</span><span class="tk-op">,</span>
+  <span class="tk-op">{</span>
+    <span class="tk-id">method</span><span class="tk-op">:</span> <span class="tk-str">"POST"</span><span class="tk-op">,</span>
+    <span class="tk-id">headers</span><span class="tk-op">: {</span>
+      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+      <span class="tk-key">"X-Sub-Account-Id"</span><span class="tk-op">:</span> <span class="tk-str">"5120"</span><span class="tk-op">,</span>
+      <span class="tk-key">"Content-Type"</span><span class="tk-op">:</span> <span class="tk-str">"application/json"</span><span class="tk-op">,</span>
+    <span class="tk-op">},</span>
+    <span class="tk-id">body</span><span class="tk-op">:</span> <span class="tk-id">JSON.stringify</span><span class="tk-op">({</span>
+      <span class="tk-id">to</span><span class="tk-op">:</span> <span class="tk-str">"+12125550199"</span><span class="tk-op">,</span>
+      <span class="tk-id">body</span><span class="tk-op">:</span> <span class="tk-str">"Package delivered at your front door."</span><span class="tk-op">,</span>
+      <span class="tk-id">media_urls</span><span class="tk-op">: [</span><span class="tk-str">"https://cdn.example.com/proof.jpg"</span><span class="tk-op">],</span>
+      <span class="tk-id">consent_attested</span><span class="tk-op">:</span> <span class="tk-bool">true</span><span class="tk-op">,</span>
+    <span class="tk-op">}),</span>
+  <span class="tk-op">},</span>
+<span class="tk-op">);</span>`,
+            raw: `const res = await fetch("https://api.tryready.com/v1/messages", {
+  method: "POST",
+  headers: {
+    "X-API-Key": process.env.READY_API_KEY,
+    "X-Sub-Account-Id": "5120",
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    to: "+12125550199",
+    body: "Package delivered at your front door.",
+    media_urls: ["https://cdn.example.com/proof.jpg"],
+    consent_attested: true,
+  }),
+});`,
+          },
+          response: `<span class="tk-op">{</span>
+  <span class="tk-key">"success"</span><span class="tk-op">:</span> <span class="tk-bool">true</span><span class="tk-op">,</span>
+  <span class="tk-key">"data"</span><span class="tk-op">: {</span>
+    <span class="tk-key">"message_id"</span><span class="tk-op">:</span> <span class="tk-str">"179088672338905475132811"</span><span class="tk-op">,</span>
+    <span class="tk-key">"status"</span><span class="tk-op">:</span> <span class="tk-str">"queued"</span>
+  <span class="tk-op">}</span>
+<span class="tk-op">}</span>`,
+        },
+        imessage: {
+          method: 'POST',
+          path: '/v1/messages',
+          status: '200',
+          node: {
+            html: `<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span>
+  <span class="tk-str">"https://api.tryready.com/v1/messages"</span><span class="tk-op">,</span>
+  <span class="tk-op">{</span>
+    <span class="tk-id">method</span><span class="tk-op">:</span> <span class="tk-str">"POST"</span><span class="tk-op">,</span>
+    <span class="tk-id">headers</span><span class="tk-op">: {</span>
+      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+      <span class="tk-key">"X-Sub-Account-Id"</span><span class="tk-op">:</span> <span class="tk-str">"5120"</span><span class="tk-op">,</span>
+      <span class="tk-key">"Content-Type"</span><span class="tk-op">:</span> <span class="tk-str">"application/json"</span><span class="tk-op">,</span>
+    <span class="tk-op">},</span>
+    <span class="tk-id">body</span><span class="tk-op">:</span> <span class="tk-id">JSON.stringify</span><span class="tk-op">({</span>
+      <span class="tk-id">channel</span><span class="tk-op">:</span> <span class="tk-str">"imessage"</span><span class="tk-op">,</span>
+      <span class="tk-id">to</span><span class="tk-op">:</span> <span class="tk-str">"+12125550199"</span><span class="tk-op">,</span>
+      <span class="tk-id">body</span><span class="tk-op">:</span> <span class="tk-str">"Welcome aboard! Reply anytime with questions."</span><span class="tk-op">,</span>
+      <span class="tk-id">fallback_sms</span><span class="tk-op">:</span> <span class="tk-bool">true</span><span class="tk-op">,</span>
+    <span class="tk-op">}),</span>
+  <span class="tk-op">},</span>
+<span class="tk-op">);</span>`,
+            raw: `const res = await fetch("https://api.tryready.com/v1/messages", {
+  method: "POST",
+  headers: {
+    "X-API-Key": process.env.READY_API_KEY,
+    "X-Sub-Account-Id": "5120",
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    channel: "imessage",
+    to: "+12125550199",
+    body: "Welcome aboard! Reply anytime with questions.",
+    fallback_sms: true,
+  }),
+});`,
+          },
+          response: `<span class="tk-op">{</span>
+  <span class="tk-key">"success"</span><span class="tk-op">:</span> <span class="tk-bool">true</span><span class="tk-op">,</span>
+  <span class="tk-key">"data"</span><span class="tk-op">: {</span>
+    <span class="tk-key">"message_id"</span><span class="tk-op">:</span> <span class="tk-str">"179088672338905475133402"</span><span class="tk-op">,</span>
+    <span class="tk-key">"channel"</span><span class="tk-op">:</span> <span class="tk-str">"imessage"</span><span class="tk-op">,</span>
+    <span class="tk-key">"status"</span><span class="tk-op">:</span> <span class="tk-str">"queued"</span>
+  <span class="tk-op">}</span>
+<span class="tk-op">}</span>`,
+        },
+        bulk: {
+          method: 'POST',
+          path: '/v1/messages/bulk',
+          status: '202',
+          node: {
+            html: `<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span>
+  <span class="tk-str">"https://api.tryready.com/v1/messages/bulk"</span><span class="tk-op">,</span>
+  <span class="tk-op">{</span>
+    <span class="tk-id">method</span><span class="tk-op">:</span> <span class="tk-str">"POST"</span><span class="tk-op">,</span>
+    <span class="tk-id">headers</span><span class="tk-op">: {</span>
+      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+      <span class="tk-key">"X-Sub-Account-Id"</span><span class="tk-op">:</span> <span class="tk-str">"5120"</span><span class="tk-op">,</span>
+      <span class="tk-key">"Content-Type"</span><span class="tk-op">:</span> <span class="tk-str">"application/json"</span><span class="tk-op">,</span>
+    <span class="tk-op">},</span>
+    <span class="tk-id">body</span><span class="tk-op">:</span> <span class="tk-id">JSON.stringify</span><span class="tk-op">({</span>
+      <span class="tk-id">recipients</span><span class="tk-op">: [</span><span class="tk-str">"+12125550199"</span><span class="tk-op">,</span> <span class="tk-str">"+14155550142"</span><span class="tk-op">],</span>
+      <span class="tk-id">body</span><span class="tk-op">:</span> <span class="tk-str">"Reminder: your appointment is tomorrow at 10am."</span><span class="tk-op">,</span>
+      <span class="tk-id">consent_attested</span><span class="tk-op">:</span> <span class="tk-bool">true</span><span class="tk-op">,</span>
+    <span class="tk-op">}),</span>
+  <span class="tk-op">},</span>
+<span class="tk-op">);</span>`,
+            raw: `const res = await fetch("https://api.tryready.com/v1/messages/bulk", {
+  method: "POST",
+  headers: {
+    "X-API-Key": process.env.READY_API_KEY,
+    "X-Sub-Account-Id": "5120",
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    recipients: ["+12125550199", "+14155550142"],
+    body: "Reminder: your appointment is tomorrow at 10am.",
+    consent_attested: true,
+  }),
+});`,
+          },
+          response: `<span class="tk-op">{</span>
+  <span class="tk-key">"success"</span><span class="tk-op">:</span> <span class="tk-bool">true</span><span class="tk-op">,</span>
+  <span class="tk-key">"data"</span><span class="tk-op">: {</span>
+    <span class="tk-key">"batch_id"</span><span class="tk-op">:</span> <span class="tk-str">"batch_9821048291"</span><span class="tk-op">,</span>
+    <span class="tk-key">"accepted"</span><span class="tk-op">:</span> <span class="tk-num">2</span>
+  <span class="tk-op">}</span>
+<span class="tk-op">}</span>`,
+        },
+        calls: {
+          method: 'POST',
+          path: '/v1/calls/forward',
+          status: '200',
+          node: {
+            html: `<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span>
+  <span class="tk-str">"https://api.tryready.com/v1/calls/forward"</span><span class="tk-op">,</span>
+  <span class="tk-op">{</span>
+    <span class="tk-id">method</span><span class="tk-op">:</span> <span class="tk-str">"POST"</span><span class="tk-op">,</span>
+    <span class="tk-id">headers</span><span class="tk-op">: {</span>
+      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+      <span class="tk-key">"X-Sub-Account-Id"</span><span class="tk-op">:</span> <span class="tk-str">"5120"</span><span class="tk-op">,</span>
+      <span class="tk-key">"Content-Type"</span><span class="tk-op">:</span> <span class="tk-str">"application/json"</span><span class="tk-op">,</span>
+    <span class="tk-op">},</span>
+    <span class="tk-id">body</span><span class="tk-op">:</span> <span class="tk-id">JSON.stringify</span><span class="tk-op">({</span>
+      <span class="tk-id">number</span><span class="tk-op">:</span> <span class="tk-str">"+12125550100"</span><span class="tk-op">,</span>
+      <span class="tk-id">forward_to</span><span class="tk-op">:</span> <span class="tk-str">"+12125550188"</span><span class="tk-op">,</span>
+    <span class="tk-op">}),</span>
+  <span class="tk-op">},</span>
+<span class="tk-op">);</span>`,
+            raw: `const res = await fetch("https://api.tryready.com/v1/calls/forward", {
+  method: "POST",
+  headers: {
+    "X-API-Key": process.env.READY_API_KEY,
+    "X-Sub-Account-Id": "5120",
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    number: "+12125550100",
+    forward_to: "+12125550188",
+  }),
+});`,
+          },
+          response: `<span class="tk-op">{</span>
+  <span class="tk-key">"success"</span><span class="tk-op">:</span> <span class="tk-bool">true</span><span class="tk-op">,</span>
+  <span class="tk-key">"data"</span><span class="tk-op">: {</span>
+    <span class="tk-key">"number"</span><span class="tk-op">:</span> <span class="tk-str">"+12125550100"</span><span class="tk-op">,</span>
+    <span class="tk-key">"forwarding"</span><span class="tk-op">:</span> <span class="tk-str">"active"</span>
+  <span class="tk-op">}</span>
+<span class="tk-op">}</span>`,
+        },
+        replies: {
+          method: 'GET',
+          path: '/v1/messages/replies',
+          status: '200',
+          node: {
+            html: `<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span>
+  <span class="tk-str">"https://api.tryready.com/v1/messages/replies?limit=10"</span><span class="tk-op">,</span>
+  <span class="tk-op">{</span>
+    <span class="tk-id">headers</span><span class="tk-op">: {</span>
+      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+      <span class="tk-key">"X-Sub-Account-Id"</span><span class="tk-op">:</span> <span class="tk-str">"5120"</span><span class="tk-op">,</span>
+    <span class="tk-op">},</span>
+  <span class="tk-op">},</span>
+<span class="tk-op">);</span>`,
+            raw: `const res = await fetch("https://api.tryready.com/v1/messages/replies?limit=10", {
+  headers: {
+    "X-API-Key": process.env.READY_API_KEY,
+    "X-Sub-Account-Id": "5120",
+  },
+});`,
+          },
+          response: `<span class="tk-op">{</span>
+  <span class="tk-key">"success"</span><span class="tk-op">:</span> <span class="tk-bool">true</span><span class="tk-op">,</span>
+  <span class="tk-key">"data"</span><span class="tk-op">: [{</span>
+    <span class="tk-key">"from"</span><span class="tk-op">:</span> <span class="tk-str">"+12125550199"</span><span class="tk-op">,</span>
+    <span class="tk-key">"body"</span><span class="tk-op">:</span> <span class="tk-str">"Thanks, see you then!"</span>
+  <span class="tk-op">}]</span>
+<span class="tk-op">}</span>`,
+        },
+      },
+    },
+    numbers: {
+      tabs: [
+        { id: 'search', label: 'Search' },
+        { id: 'buy', label: 'Provision' },
+        { id: 'list', label: 'List' },
+      ],
+      endpoints: {
+        search: {
+          method: 'GET',
+          path: '/v1/numbers/available',
+          status: '200',
+          node: {
+            html: `<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span>
+  <span class="tk-str">"https://api.tryready.com/v1/numbers/available?area_code=212"</span><span class="tk-op">,</span>
+  <span class="tk-op">{</span>
+    <span class="tk-id">headers</span><span class="tk-op">: {</span>
+      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+      <span class="tk-key">"X-Sub-Account-Id"</span><span class="tk-op">:</span> <span class="tk-str">"5120"</span><span class="tk-op">,</span>
+    <span class="tk-op">},</span>
+  <span class="tk-op">},</span>
+<span class="tk-op">);</span>`,
+            raw: `const res = await fetch("https://api.tryready.com/v1/numbers/available?area_code=212", {
+  headers: {
+    "X-API-Key": process.env.READY_API_KEY,
+    "X-Sub-Account-Id": "5120",
+  },
+});`,
+          },
+          response: `<span class="tk-op">{</span>
+  <span class="tk-key">"success"</span><span class="tk-op">:</span> <span class="tk-bool">true</span><span class="tk-op">,</span>
+  <span class="tk-key">"data"</span><span class="tk-op">: [</span>
+    <span class="tk-str">"+12125550148"</span><span class="tk-op">,</span>
+    <span class="tk-str">"+12125550192"</span>
+  <span class="tk-op">]</span>
+<span class="tk-op">}</span>`,
+        },
+        buy: {
+          method: 'POST',
+          path: '/v1/numbers',
+          status: '201',
+          node: {
+            html: `<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span>
+  <span class="tk-str">"https://api.tryready.com/v1/numbers"</span><span class="tk-op">,</span>
+  <span class="tk-op">{</span>
+    <span class="tk-id">method</span><span class="tk-op">:</span> <span class="tk-str">"POST"</span><span class="tk-op">,</span>
+    <span class="tk-id">headers</span><span class="tk-op">: {</span>
+      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+      <span class="tk-key">"X-Sub-Account-Id"</span><span class="tk-op">:</span> <span class="tk-str">"5120"</span><span class="tk-op">,</span>
+      <span class="tk-key">"Content-Type"</span><span class="tk-op">:</span> <span class="tk-str">"application/json"</span><span class="tk-op">,</span>
+    <span class="tk-op">},</span>
+    <span class="tk-id">body</span><span class="tk-op">:</span> <span class="tk-id">JSON.stringify</span><span class="tk-op">({</span> <span class="tk-id">number</span><span class="tk-op">:</span> <span class="tk-str">"+12125550148"</span> <span class="tk-op">}),</span>
+  <span class="tk-op">},</span>
+<span class="tk-op">);</span>`,
+            raw: `const res = await fetch("https://api.tryready.com/v1/numbers", {
+  method: "POST",
+  headers: {
+    "X-API-Key": process.env.READY_API_KEY,
+    "X-Sub-Account-Id": "5120",
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({ number: "+12125550148" }),
+});`,
+          },
+          response: `<span class="tk-op">{</span>
+  <span class="tk-key">"success"</span><span class="tk-op">:</span> <span class="tk-bool">true</span><span class="tk-op">,</span>
+  <span class="tk-key">"data"</span><span class="tk-op">: {</span>
+    <span class="tk-key">"number"</span><span class="tk-op">:</span> <span class="tk-str">"+12125550148"</span><span class="tk-op">,</span>
+    <span class="tk-key">"status"</span><span class="tk-op">:</span> <span class="tk-str">"active"</span>
+  <span class="tk-op">}</span>
+<span class="tk-op">}</span>`,
+        },
+        list: {
+          method: 'GET',
+          path: '/v1/numbers',
+          status: '200',
+          node: {
+            html: `<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span>
+  <span class="tk-str">"https://api.tryready.com/v1/numbers"</span><span class="tk-op">,</span>
+  <span class="tk-op">{</span>
+    <span class="tk-id">headers</span><span class="tk-op">: {</span>
+      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+      <span class="tk-key">"X-Sub-Account-Id"</span><span class="tk-op">:</span> <span class="tk-str">"5120"</span><span class="tk-op">,</span>
+    <span class="tk-op">},</span>
+  <span class="tk-op">},</span>
+<span class="tk-op">);</span>`,
+            raw: `const res = await fetch("https://api.tryready.com/v1/numbers", {
+  headers: {
+    "X-API-Key": process.env.READY_API_KEY,
+    "X-Sub-Account-Id": "5120",
+  },
+});`,
+          },
+          response: `<span class="tk-op">{</span>
+  <span class="tk-key">"success"</span><span class="tk-op">:</span> <span class="tk-bool">true</span><span class="tk-op">,</span>
+  <span class="tk-key">"data"</span><span class="tk-op">: [{</span>
+    <span class="tk-key">"number"</span><span class="tk-op">:</span> <span class="tk-str">"+12125550148"</span><span class="tk-op">,</span>
+    <span class="tk-key">"capabilities"</span><span class="tk-op">: [</span><span class="tk-str">"sms"</span><span class="tk-op">,</span> <span class="tk-str">"mms"</span><span class="tk-op">]</span>
+  <span class="tk-op">}]</span>
+<span class="tk-op">}</span>`,
+        },
+      },
+    },
+    registration: {
+      tabs: [
+        { id: 'brand', label: '10DLC Brand' },
+        { id: 'campaign', label: 'Campaign' },
+      ],
+      endpoints: {
+        brand: {
+          method: 'POST',
+          path: '/v1/registrations/brands',
+          status: '201',
+          node: {
+            html: `<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span>
+  <span class="tk-str">"https://api.tryready.com/v1/registrations/brands"</span><span class="tk-op">,</span>
+  <span class="tk-op">{</span>
+    <span class="tk-id">method</span><span class="tk-op">:</span> <span class="tk-str">"POST"</span><span class="tk-op">,</span>
+    <span class="tk-id">headers</span><span class="tk-op">: {</span>
+      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+      <span class="tk-key">"X-Sub-Account-Id"</span><span class="tk-op">:</span> <span class="tk-str">"5120"</span><span class="tk-op">,</span>
+      <span class="tk-key">"Content-Type"</span><span class="tk-op">:</span> <span class="tk-str">"application/json"</span><span class="tk-op">,</span>
+    <span class="tk-op">},</span>
+    <span class="tk-id">body</span><span class="tk-op">:</span> <span class="tk-id">JSON.stringify</span><span class="tk-op">({</span>
+      <span class="tk-id">legal_name</span><span class="tk-op">:</span> <span class="tk-str">"Acme Dental Group LLC"</span><span class="tk-op">,</span>
+      <span class="tk-id">ein</span><span class="tk-op">:</span> <span class="tk-str">"84-1234567"</span><span class="tk-op">,</span>
+      <span class="tk-id">website</span><span class="tk-op">:</span> <span class="tk-str">"https://acmedental.example"</span><span class="tk-op">,</span>
+    <span class="tk-op">}),</span>
+  <span class="tk-op">},</span>
+<span class="tk-op">);</span>`,
+            raw: `const res = await fetch("https://api.tryready.com/v1/registrations/brands", {
+  method: "POST",
+  headers: {
+    "X-API-Key": process.env.READY_API_KEY,
+    "X-Sub-Account-Id": "5120",
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    legal_name: "Acme Dental Group LLC",
+    ein: "84-1234567",
+    website: "https://acmedental.example",
+  }),
+});`,
+          },
+          response: `<span class="tk-op">{</span>
+  <span class="tk-key">"success"</span><span class="tk-op">:</span> <span class="tk-bool">true</span><span class="tk-op">,</span>
+  <span class="tk-key">"data"</span><span class="tk-op">: {</span>
+    <span class="tk-key">"brand_id"</span><span class="tk-op">:</span> <span class="tk-str">"br_01J9X4K2M7"</span><span class="tk-op">,</span>
+    <span class="tk-key">"status"</span><span class="tk-op">:</span> <span class="tk-str">"verified"</span>
+  <span class="tk-op">}</span>
+<span class="tk-op">}</span>`,
+        },
+        campaign: {
+          method: 'POST',
+          path: '/v1/registrations/campaigns',
+          status: '201',
+          node: {
+            html: `<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span>
+  <span class="tk-str">"https://api.tryready.com/v1/registrations/campaigns"</span><span class="tk-op">,</span>
+  <span class="tk-op">{</span>
+    <span class="tk-id">method</span><span class="tk-op">:</span> <span class="tk-str">"POST"</span><span class="tk-op">,</span>
+    <span class="tk-id">headers</span><span class="tk-op">: {</span>
+      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+      <span class="tk-key">"Content-Type"</span><span class="tk-op">:</span> <span class="tk-str">"application/json"</span><span class="tk-op">,</span>
+    <span class="tk-op">},</span>
+    <span class="tk-id">body</span><span class="tk-op">:</span> <span class="tk-id">JSON.stringify</span><span class="tk-op">({</span>
+      <span class="tk-id">brand_id</span><span class="tk-op">:</span> <span class="tk-str">"br_01J9X4K2M7"</span><span class="tk-op">,</span>
+      <span class="tk-id">use_case</span><span class="tk-op">:</span> <span class="tk-str">"CUSTOMER_CARE"</span><span class="tk-op">,</span>
+    <span class="tk-op">}),</span>
+  <span class="tk-op">},</span>
+<span class="tk-op">);</span>`,
+            raw: `const res = await fetch("https://api.tryready.com/v1/registrations/campaigns", {
+  method: "POST",
+  headers: {
+    "X-API-Key": process.env.READY_API_KEY,
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    brand_id: "br_01J9X4K2M7",
+    use_case: "CUSTOMER_CARE",
+  }),
+});`,
+          },
+          response: `<span class="tk-op">{</span>
+  <span class="tk-key">"success"</span><span class="tk-op">:</span> <span class="tk-bool">true</span><span class="tk-op">,</span>
+  <span class="tk-key">"data"</span><span class="tk-op">: {</span>
+    <span class="tk-key">"campaign_id"</span><span class="tk-op">:</span> <span class="tk-str">"cmp_8921304"</span><span class="tk-op">,</span>
+    <span class="tk-key">"status"</span><span class="tk-op">:</span> <span class="tk-str">"submitted"</span>
+  <span class="tk-op">}</span>
+<span class="tk-op">}</span>`,
+        },
+      },
+    },
+    compliance: {
+      tabs: [
+        { id: 'check', label: 'Pre-flight Check' },
+        { id: 'optout', label: 'Opt-outs' },
+      ],
+      endpoints: {
+        check: {
+          method: 'POST',
+          path: '/v1/compliance/check',
+          status: '200',
+          node: {
+            html: `<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span>
+  <span class="tk-str">"https://api.tryready.com/v1/compliance/check"</span><span class="tk-op">,</span>
+  <span class="tk-op">{</span>
+    <span class="tk-id">method</span><span class="tk-op">:</span> <span class="tk-str">"POST"</span><span class="tk-op">,</span>
+    <span class="tk-id">headers</span><span class="tk-op">: {</span>
+      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+      <span class="tk-key">"Content-Type"</span><span class="tk-op">:</span> <span class="tk-str">"application/json"</span><span class="tk-op">,</span>
+    <span class="tk-op">},</span>
+    <span class="tk-id">body</span><span class="tk-op">:</span> <span class="tk-id">JSON.stringify</span><span class="tk-op">({</span>
+      <span class="tk-id">to</span><span class="tk-op">:</span> <span class="tk-str">"+12125550199"</span><span class="tk-op">,</span>
+      <span class="tk-id">body</span><span class="tk-op">:</span> <span class="tk-str">"Your order #1042 has shipped. Reply STOP to opt out."</span><span class="tk-op">,</span>
+    <span class="tk-op">}),</span>
+  <span class="tk-op">},</span>
+<span class="tk-op">);</span>`,
+            raw: `const res = await fetch("https://api.tryready.com/v1/compliance/check", {
+  method: "POST",
+  headers: {
+    "X-API-Key": process.env.READY_API_KEY,
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    to: "+12125550199",
+    body: "Your order #1042 has shipped. Reply STOP to opt out.",
+  }),
+});`,
+          },
+          response: `<span class="tk-op">{</span>
+  <span class="tk-key">"success"</span><span class="tk-op">:</span> <span class="tk-bool">true</span><span class="tk-op">,</span>
+  <span class="tk-key">"data"</span><span class="tk-op">: {</span>
+    <span class="tk-key">"allowed"</span><span class="tk-op">:</span> <span class="tk-bool">true</span><span class="tk-op">,</span>
+    <span class="tk-key">"quiet_hours"</span><span class="tk-op">:</span> <span class="tk-str">"pass"</span><span class="tk-op">,</span>
+    <span class="tk-key">"opt_out_status"</span><span class="tk-op">:</span> <span class="tk-str">"subscribed"</span>
+  <span class="tk-op">}</span>
+<span class="tk-op">}</span>`,
+        },
+        optout: {
+          method: 'GET',
+          path: '/v1/compliance/opt-outs',
+          status: '200',
+          node: {
+            html: `<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span>
+  <span class="tk-str">"https://api.tryready.com/v1/compliance/opt-outs"</span><span class="tk-op">,</span>
+  <span class="tk-op">{</span>
+    <span class="tk-id">headers</span><span class="tk-op">: {</span>
+      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+      <span class="tk-key">"X-Sub-Account-Id"</span><span class="tk-op">:</span> <span class="tk-str">"5120"</span><span class="tk-op">,</span>
+    <span class="tk-op">},</span>
+  <span class="tk-op">},</span>
+<span class="tk-op">);</span>`,
+            raw: `const res = await fetch("https://api.tryready.com/v1/compliance/opt-outs", {
+  headers: {
+    "X-API-Key": process.env.READY_API_KEY,
+    "X-Sub-Account-Id": "5120",
+  },
+});`,
+          },
+          response: `<span class="tk-op">{</span>
+  <span class="tk-key">"success"</span><span class="tk-op">:</span> <span class="tk-bool">true</span><span class="tk-op">,</span>
+  <span class="tk-key">"data"</span><span class="tk-op">: {</span>
+    <span class="tk-key">"total_suppressed"</span><span class="tk-op">:</span> <span class="tk-num">14</span><span class="tk-op">,</span>
+    <span class="tk-key">"auto_enforced"</span><span class="tk-op">:</span> <span class="tk-bool">true</span>
+  <span class="tk-op">}</span>
+<span class="tk-op">}</span>`,
+        },
+      },
+    },
+    subaccounts: {
+      tabs: [
+        { id: 'create', label: 'Create' },
+        { id: 'billing', label: 'Stripe Billing' },
+      ],
+      endpoints: {
+        create: {
+          method: 'POST',
+          path: '/v1/sub-accounts',
+          status: '201',
+          node: {
+            html: `<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span>
+  <span class="tk-str">"https://api.tryready.com/v1/sub-accounts"</span><span class="tk-op">,</span>
+  <span class="tk-op">{</span>
+    <span class="tk-id">method</span><span class="tk-op">:</span> <span class="tk-str">"POST"</span><span class="tk-op">,</span>
+    <span class="tk-id">headers</span><span class="tk-op">: {</span>
+      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+      <span class="tk-key">"Content-Type"</span><span class="tk-op">:</span> <span class="tk-str">"application/json"</span><span class="tk-op">,</span>
+    <span class="tk-op">},</span>
+    <span class="tk-id">body</span><span class="tk-op">:</span> <span class="tk-id">JSON.stringify</span><span class="tk-op">({</span>
+      <span class="tk-id">name</span><span class="tk-op">:</span> <span class="tk-str">"Northwind Realty"</span><span class="tk-op">,</span>
+      <span class="tk-id">stripe_customer_id</span><span class="tk-op">:</span> <span class="tk-str">"cus_R8k2mN91x"</span><span class="tk-op">,</span>
+    <span class="tk-op">}),</span>
+  <span class="tk-op">},</span>
+<span class="tk-op">);</span>`,
+            raw: `const res = await fetch("https://api.tryready.com/v1/sub-accounts", {
+  method: "POST",
+  headers: {
+    "X-API-Key": process.env.READY_API_KEY,
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    name: "Northwind Realty",
+    stripe_customer_id: "cus_R8k2mN91x",
+  }),
+});`,
+          },
+          response: `<span class="tk-op">{</span>
+  <span class="tk-key">"success"</span><span class="tk-op">:</span> <span class="tk-bool">true</span><span class="tk-op">,</span>
+  <span class="tk-key">"data"</span><span class="tk-op">: {</span>
+    <span class="tk-key">"sub_account_id"</span><span class="tk-op">:</span> <span class="tk-str">"5120"</span><span class="tk-op">,</span>
+    <span class="tk-key">"status"</span><span class="tk-op">:</span> <span class="tk-str">"active"</span>
+  <span class="tk-op">}</span>
+<span class="tk-op">}</span>`,
+        },
+        billing: {
+          method: 'GET',
+          path: '/v1/sub-accounts/5120/usage',
+          status: '200',
+          node: {
+            html: `<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span>
+  <span class="tk-str">"https://api.tryready.com/v1/sub-accounts/5120/usage"</span><span class="tk-op">,</span>
+  <span class="tk-op">{</span>
+    <span class="tk-id">headers</span><span class="tk-op">: {</span>
+      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+    <span class="tk-op">},</span>
+  <span class="tk-op">},</span>
+<span class="tk-op">);</span>`,
+            raw: `const res = await fetch("https://api.tryready.com/v1/sub-accounts/5120/usage", {
+  headers: { "X-API-Key": process.env.READY_API_KEY },
+});`,
+          },
+          response: `<span class="tk-op">{</span>
+  <span class="tk-key">"success"</span><span class="tk-op">:</span> <span class="tk-bool">true</span><span class="tk-op">,</span>
+  <span class="tk-key">"data"</span><span class="tk-op">: {</span>
+    <span class="tk-key">"messages_sent"</span><span class="tk-op">:</span> <span class="tk-num">14820</span><span class="tk-op">,</span>
+    <span class="tk-key">"stripe_synced"</span><span class="tk-op">:</span> <span class="tk-bool">true</span>
+  <span class="tk-op">}</span>
+<span class="tk-op">}</span>`,
+        },
+      },
+    },
+  };
+
+  function initExplorer() {
+    const tabsContainer = document.getElementById('explorerTabs');
+    const methodEl = document.getElementById('explorerMethod');
+    const pathEl = document.getElementById('explorerEndpoint');
+    const statusEl = document.getElementById('explorerStatus');
+    const reqEl = document.getElementById('explorerRequestCode');
+    const resEl = document.getElementById('explorerResponseCode');
+    const copyBtn = document.getElementById('copyExplorerBtn');
+
+    if (!tabsContainer || !reqEl) return;
+
+    let currentCategory = 'messages';
+    let currentTab = 'sms';
+    let currentLang = 'node';
+
+    function renderTabs() {
+      const cat = EXPLORER_DATA[currentCategory];
+      tabsContainer.innerHTML = '';
+
+      cat.tabs.forEach((tab) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.role = 'tab';
+        btn.className = 'channel-tab explorer-tab';
+        if (tab.soon) {
+          btn.classList.add('is-soon');
+          btn.innerHTML = `<span>${tab.label}</span><span class="soon-tag">Soon</span>`;
+        } else {
+          btn.textContent = tab.label;
+          if (tab.id === currentTab) {
+            btn.classList.add('active');
+            btn.setAttribute('aria-selected', 'true');
+          } else {
+            btn.setAttribute('aria-selected', 'false');
+          }
+          btn.addEventListener('click', () => {
+            currentTab = tab.id;
+            renderTabs();
+            syncExplorerCode();
+          });
+        }
+        tabsContainer.appendChild(btn);
+      });
+    }
+
+    function syncExplorerCode() {
+      const cat = EXPLORER_DATA[currentCategory];
+      const ep = cat.endpoints[currentTab] || Object.values(cat.endpoints)[0];
+      const snippet = ep[currentLang] || ep.node;
+
+      methodEl.textContent = ep.method;
+      pathEl.textContent = ep.path;
+      statusEl.textContent = ep.status;
+      reqEl.innerHTML = snippet.html;
+      resEl.innerHTML = ep.response;
+    }
+
+    document.querySelectorAll('[data-category]').forEach((tile) => {
+      tile.addEventListener('click', () => {
+        currentCategory = tile.dataset.category;
+        const firstTab = EXPLORER_DATA[currentCategory].tabs.find((t) => !t.soon);
+        currentTab = firstTab ? firstTab.id : '';
+
+        document.querySelectorAll('[data-category]').forEach((t) => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tile.classList.add('active');
+        tile.setAttribute('aria-selected', 'true');
+
+        renderTabs();
+        syncExplorerCode();
+      });
+    });
+
+    document.querySelectorAll('[data-explorer-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentLang = btn.dataset.explorerLang;
+        document.querySelectorAll('[data-explorer-lang]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        syncExplorerCode();
+      });
+    });
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        const cat = EXPLORER_DATA[currentCategory];
+        const ep = cat.endpoints[currentTab] || Object.values(cat.endpoints)[0];
+        const snippet = ep[currentLang] || ep.node;
+        try {
+          await navigator.clipboard.writeText(snippet.raw);
+        } catch (_) {
+          // Fallback ignored
+        }
+        copyBtn.classList.add('copied');
+        setTimeout(() => copyBtn.classList.remove('copied'), 1500);
+      });
+    }
+
+    renderTabs();
+    syncExplorerCode();
+  }
+
+  /* ========================================================================
+     4. Boot
      ======================================================================== */
   function start() {
     initPlayground();
+    initExplorer();
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
     requestAnimationFrame(renderDots);
