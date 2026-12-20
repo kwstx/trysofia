@@ -323,6 +323,11 @@
     <!-- Fourth Section: Switch to Ready in three steps. -->
     <section class="steps-section" id="steps">
       <div class="steps-header">
+        <div class="steps-pill" aria-hidden="true">
+          <span class="steps-pill-num">004</span>
+          <span class="steps-pill-dot"></span>
+          <span class="steps-pill-label">PROCESS</span>
+        </div>
         <h2 class="steps-title">Switch to Ready in three steps.</h2>
         <p class="steps-subtitle">
           Your numbers keep working the whole time,<br />
@@ -330,46 +335,101 @@
         </p>
       </div>
 
-      <div class="steps-grid">
-        <div class="step-item">
-          <div class="step-track" aria-hidden="true">
-            <span class="step-node"></span>
-            <span class="step-line"></span>
-          </div>
-          <span class="step-meta">Day 1</span>
-          <h3 class="step-heading">We handle registration</h3>
-          <p class="step-desc">
-            One call files each customer's brand and campaign. We write the paperwork, and most approvals take 1 to 14 days.
-          </p>
+      <div class="steps-timeline" id="stepsTimeline">
+        <div class="steps-spine" aria-hidden="true">
+          <div class="steps-spine-beam" id="stepsSpineBeam"></div>
         </div>
 
-        <div class="step-item">
-          <div class="step-track" aria-hidden="true">
-            <span class="step-node"></span>
-            <span class="step-line"></span>
+        <!-- Step 01: Icon Left, Copy Right (Active by default) -->
+        <article class="step-row step-row-left is-active" data-step="0" tabindex="0">
+          <div class="step-visual">
+            <div class="step-icon-box" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <path d="M14 2.5H7.5C6.12 2.5 5 3.62 5 5V19C5 20.38 6.12 21.5 7.5 21.5H16.5C17.88 21.5 19 20.38 19 19V7.5L14 2.5Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                <path d="M14 2.5V7.5H19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M9 14.2L11.1 16.3L15.2 11.8" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <span class="step-num-badge">01</span>
           </div>
-          <span class="step-meta">Same day, or 1 to 3 weeks to port</span>
-          <h3 class="step-heading">New or ported numbers</h3>
-          <p class="step-desc">
-            Get new numbers right away, or port your current ones. We handle the port, and your numbers keep working until it's done.
-          </p>
-        </div>
 
-        <div class="step-item step-item-live">
-          <div class="step-track" aria-hidden="true">
-            <span class="step-node step-node-live"></span>
-            <span class="step-line step-line-live"></span>
+          <div class="step-spine-cell" aria-hidden="true">
+            <span class="step-spine-node">
+              <span class="step-spine-core"></span>
+            </span>
           </div>
-          <span class="step-meta">When you're ready</span>
-          <h3 class="step-heading">Go live</h3>
-          <p class="step-desc">
-            Test everything in our sandbox. Then point your API calls and webhooks at Ready, and move your customers over safely.
-          </p>
-        </div>
+
+          <div class="step-copy">
+            <span class="step-meta">Day 1</span>
+            <h3 class="step-heading">We handle registration</h3>
+            <p class="step-desc">
+              One call files each customer's brand and campaign. We write the paperwork, and most approvals take 1 to 14 days.
+            </p>
+          </div>
+        </article>
+
+        <!-- Step 02: Copy Left, Icon Right -->
+        <article class="step-row step-row-right" data-step="1" tabindex="0">
+          <div class="step-copy">
+            <span class="step-meta">Same day, or 1 to 3 weeks to port</span>
+            <h3 class="step-heading">New or ported numbers</h3>
+            <p class="step-desc">
+              Get new numbers right away, or port your current ones. We handle the port, and your numbers keep working until it's done.
+            </p>
+          </div>
+
+          <div class="step-spine-cell" aria-hidden="true">
+            <span class="step-spine-node">
+              <span class="step-spine-core"></span>
+            </span>
+          </div>
+
+          <div class="step-visual">
+            <span class="step-num-badge">02</span>
+            <div class="step-icon-box" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <path d="M7.5 7.5H16.5V16.5H7.5V7.5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" />
+                <circle cx="7.5" cy="7.5" r="2.3" fill="currentColor" />
+                <circle cx="16.5" cy="7.5" r="2.3" fill="currentColor" />
+                <circle cx="7.5" cy="16.5" r="2.3" fill="currentColor" />
+                <circle cx="16.5" cy="16.5" r="2.3" fill="#4ade80" />
+              </svg>
+            </div>
+          </div>
+        </article>
+
+        <!-- Step 03: Icon Left, Copy Right -->
+        <article class="step-row step-row-left" data-step="2" tabindex="0">
+          <div class="step-visual">
+            <div class="step-icon-box" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <path d="M14.5 9.5C14.5 9.5 18.8 5.2 20.5 3.5C18.8 5.2 14.5 9.5 14.5 9.5Z" fill="currentColor" />
+                <path d="M19.8 4.2C16.2 4.1 12.6 5.6 10 8.2L7.5 10.7L4.8 11.4L3.5 12.7L7.3 14.1L9.9 16.7L11.3 20.5L12.6 19.2L13.3 16.5L15.8 14C18.4 11.4 19.9 7.8 19.8 4.2Z" fill="currentColor" />
+                <circle cx="14.2" cy="9.8" r="1.6" fill="#050605" />
+                <path d="M5.5 18.5L7.4 16.6" stroke="#4ade80" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <span class="step-num-badge">03</span>
+          </div>
+
+          <div class="step-spine-cell" aria-hidden="true">
+            <span class="step-spine-node">
+              <span class="step-spine-core"></span>
+            </span>
+          </div>
+
+          <div class="step-copy">
+            <span class="step-meta">When you're ready</span>
+            <h3 class="step-heading">Go live</h3>
+            <p class="step-desc">
+              Test everything in our sandbox. Then point your API calls and webhooks at Ready, and move your customers over safely.
+            </p>
+          </div>
+        </article>
       </div>
     </section>
   </main>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

@@ -1466,11 +1466,75 @@ res = httpx.post(
   }
 
   /* ========================================================================
-     4. Boot
+     4. Interactive Steps Vertical Timeline
+     ======================================================================== */
+  function initStepsTimeline() {
+    const timeline = document.getElementById('stepsTimeline');
+    const spine = timeline ? timeline.querySelector('.steps-spine') : null;
+    const beam = document.getElementById('stepsSpineBeam');
+    if (!timeline || !spine || !beam) return;
+
+    const rows = Array.from(timeline.querySelectorAll('.step-row'));
+    if (rows.length === 0) return;
+
+    let activeIndex = 0;
+
+    function syncBeam() {
+      const activeRow = rows[activeIndex];
+      const node = activeRow && activeRow.querySelector('.step-spine-node');
+      if (!node) return;
+
+      const spineRect = spine.getBoundingClientRect();
+      const nodeRect = node.getBoundingClientRect();
+      const nodeCenterY = nodeRect.top + nodeRect.height * 0.5 - spineRect.top;
+      const spineHeight = spineRect.height;
+      const beamHeight = Math.min(118, Math.max(64, spineHeight - nodeCenterY));
+
+      if (activeIndex === rows.length - 1) {
+        // On the final step, trail the glow slightly above the node so it stays within the spine
+        const upHeight = Math.min(96, Math.max(0, nodeCenterY));
+        beam.style.height = `${upHeight}px`;
+        beam.style.top = `${Math.max(0, nodeCenterY - upHeight)}px`;
+        beam.style.background =
+          'linear-gradient(0deg, rgba(255, 255, 255, 0.92) 0%, var(--emerald) 38%, rgba(74, 222, 128, 0.25) 75%, rgba(74, 222, 128, 0) 100%)';
+      } else {
+        beam.style.height = `${beamHeight}px`;
+        beam.style.top = `${Math.max(0, nodeCenterY)}px`;
+        beam.style.background =
+          'linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, var(--emerald) 38%, rgba(74, 222, 128, 0.25) 75%, rgba(74, 222, 128, 0) 100%)';
+      }
+    }
+
+    function setActive(index) {
+      activeIndex = index;
+      rows.forEach((row, i) => {
+        row.classList.toggle('is-active', i === index);
+      });
+      syncBeam();
+    }
+
+    rows.forEach((row, index) => {
+      row.addEventListener('click', () => setActive(index));
+      row.addEventListener('mouseenter', () => setActive(index));
+      row.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          setActive(index);
+        }
+      });
+    });
+
+    window.addEventListener('resize', syncBeam);
+    requestAnimationFrame(syncBeam);
+  }
+
+  /* ========================================================================
+     5. Boot
      ======================================================================== */
   function start() {
     initPlayground();
     initExplorer();
+    initStepsTimeline();
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
     requestAnimationFrame(renderDots);
