@@ -1466,39 +1466,61 @@ res = httpx.post(
   }
 
   /* ========================================================================
-     4. Interactive Steps Vertical Timeline
+     4. Scroll-Pinned Interactive Steps Vertical Timeline
      ======================================================================== */
   function initStepsTimeline() {
+    const section = document.getElementById('steps');
+    const sticky = section ? section.querySelector('.steps-sticky') : null;
     const timeline = document.getElementById('stepsTimeline');
     const spine = timeline ? timeline.querySelector('.steps-spine') : null;
     const beam = document.getElementById('stepsSpineBeam');
-    if (!timeline || !spine || !beam) return;
+    const pill = document.getElementById('stepsActivePill');
+    if (!section || !sticky || !timeline || !spine || !beam || !pill) return;
 
     const rows = Array.from(timeline.querySelectorAll('.step-row'));
     if (rows.length === 0) return;
 
-    let activeIndex = 0;
+    const STICKY_TOP = 52;
+    const STEP_SHIFTS = [0, -28, -46];
+    let activeIndex = -1;
+    let ticking = false;
 
-    function syncBeam() {
-      const activeRow = rows[activeIndex];
-      const node = activeRow && activeRow.querySelector('.step-spine-node');
+    function isPinnedMode() {
+      const scrollable = section.offsetHeight - (window.innerHeight - STICKY_TOP);
+      return scrollable > 80;
+    }
+
+    function syncVisuals() {
+      const idx = Math.max(0, activeIndex);
+      const activeRow = rows[idx];
+      if (!activeRow) return;
+
+      // Shift the pinned view slightly upward once scroll crosses Day 1
+      const shiftY = isPinnedMode() ? (STEP_SHIFTS[idx] || 0) : 0;
+      sticky.style.transform = `translate3d(0, ${shiftY}px, 0)`;
+
+      // Glide the green highlight pill to the active card
+      pill.style.transform = `translate3d(0, ${activeRow.offsetTop}px, 0)`;
+      pill.style.height = `${activeRow.offsetHeight}px`;
+
+      // Glide the glowing emerald spine beam to the active node
+      const node = activeRow.querySelector('.step-spine-node');
       if (!node) return;
 
       const spineRect = spine.getBoundingClientRect();
       const nodeRect = node.getBoundingClientRect();
       const nodeCenterY = nodeRect.top + nodeRect.height * 0.5 - spineRect.top;
       const spineHeight = spineRect.height;
-      const beamHeight = Math.min(118, Math.max(64, spineHeight - nodeCenterY));
 
-      if (activeIndex === rows.length - 1) {
-        // On the final step, trail the glow slightly above the node so it stays within the spine
+      if (idx === rows.length - 1) {
         const upHeight = Math.min(96, Math.max(0, nodeCenterY));
         beam.style.height = `${upHeight}px`;
         beam.style.top = `${Math.max(0, nodeCenterY - upHeight)}px`;
         beam.style.background =
           'linear-gradient(0deg, rgba(255, 255, 255, 0.92) 0%, var(--emerald) 38%, rgba(74, 222, 128, 0.25) 75%, rgba(74, 222, 128, 0) 100%)';
       } else {
-        beam.style.height = `${beamHeight}px`;
+        const downHeight = Math.min(112, Math.max(56, spineHeight - nodeCenterY));
+        beam.style.height = `${downHeight}px`;
         beam.style.top = `${Math.max(0, nodeCenterY)}px`;
         beam.style.background =
           'linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, var(--emerald) 38%, rgba(74, 222, 128, 0.25) 75%, rgba(74, 222, 128, 0) 100%)';
@@ -1506,26 +1528,73 @@ res = httpx.post(
     }
 
     function setActive(index) {
+      if (index === activeIndex) return;
       activeIndex = index;
       rows.forEach((row, i) => {
         row.classList.toggle('is-active', i === index);
       });
-      syncBeam();
+      syncVisuals();
+    }
+
+    function updateFromScroll() {
+      ticking = false;
+      if (!isPinnedMode()) {
+        if (activeIndex === -1) setActive(0);
+        return;
+      }
+
+      const rect = section.getBoundingClientRect();
+      const scrollable = Math.max(1, section.offsetHeight - (window.innerHeight - STICKY_TOP));
+      const scrolled = STICKY_TOP - rect.top;
+      const progress = Math.max(0, Math.min(1, scrolled / scrollable));
+
+      const nextIndex = Math.min(rows.length - 1, Math.floor(progress * rows.length));
+      setActive(nextIndex);
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateFromScroll);
+      }
+    }
+
+    function jumpToStep(index) {
+      if (!isPinnedMode()) {
+        setActive(index);
+        return;
+      }
+
+      const scrollable = Math.max(1, section.offsetHeight - (window.innerHeight - STICKY_TOP));
+      const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+      // Target the center of the selected step's scroll band
+      const bandCenter = (index + 0.5) / rows.length;
+      const targetY = sectionTop - STICKY_TOP + bandCenter * scrollable;
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
     }
 
     rows.forEach((row, index) => {
-      row.addEventListener('click', () => setActive(index));
-      row.addEventListener('mouseenter', () => setActive(index));
+      row.addEventListener('click', () => jumpToStep(index));
       row.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          setActive(index);
+          jumpToStep(index);
         }
       });
     });
 
-    window.addEventListener('resize', syncBeam);
-    requestAnimationFrame(syncBeam);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', () => {
+      updateFromScroll();
+      syncVisuals();
+    });
+
+    // Initialize immediately on load
+    setActive(0);
+    requestAnimationFrame(() => {
+      updateFromScroll();
+      syncVisuals();
+    });
   }
 
   /* ========================================================================

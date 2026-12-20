@@ -42,7 +42,7 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* ==========================================================================
@@ -842,8 +842,20 @@ body {
 .steps-section {
   position: relative;
   z-index: 2;
-  margin-top: clamp(132px, 18vh, 184px);
-  padding-bottom: 112px;
+  margin-top: clamp(112px, 14vh, 164px);
+  height: 290vh;
+}
+
+.steps-sticky {
+  position: sticky;
+  top: 52px;
+  min-height: calc(100vh - 52px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px 0 52px;
+  will-change: transform;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .steps-header {
@@ -866,7 +878,7 @@ body {
   font-weight: 500;
   letter-spacing: 0.08em;
   line-height: 1;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .steps-pill-num {
@@ -886,7 +898,7 @@ body {
 }
 
 .steps-title {
-  font-size: clamp(32px, 3.6vw, 46px);
+  font-size: clamp(30px, 3.4vw, 44px);
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.038em;
@@ -894,10 +906,10 @@ body {
 }
 
 .steps-subtitle {
-  margin-top: 16px;
-  font-size: 15px;
+  margin-top: 12px;
+  font-size: 14.5px;
   font-weight: 400;
-  line-height: 1.56;
+  line-height: 1.54;
   letter-spacing: -0.008em;
   color: var(--ink-muted);
 }
@@ -905,23 +917,46 @@ body {
 /* Vertical Alternating Timeline */
 .steps-timeline {
   position: relative;
+  width: 100%;
   max-width: 900px;
-  margin: 64px auto 0;
+  margin: clamp(28px, 4.5vh, 52px) auto 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
+}
+
+/* Gliding Green Active Pill */
+.steps-active-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 140px;
+  border-radius: 36px;
+  background: linear-gradient(180deg, rgba(16, 28, 20, 0.96) 0%, rgba(10, 18, 13, 0.96) 100%);
+  border: 1px solid rgba(74, 222, 128, 0.36);
+  box-shadow:
+    0 22px 54px rgba(0, 0, 0, 0.62),
+    0 0 40px rgba(74, 222, 128, 0.13),
+    inset 0 1px 0 rgba(74, 222, 128, 0.22);
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform, height;
+  transition:
+    transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.52s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .steps-spine {
   position: absolute;
-  top: 76px;
-  bottom: 76px;
+  top: 68px;
+  bottom: 68px;
   left: 50%;
   width: 1.5px;
   transform: translateX(-50%);
   background-color: rgba(255, 255, 255, 0.085);
   pointer-events: none;
-  z-index: 1;
+  z-index: 2;
 }
 
 .steps-spine-beam {
@@ -929,7 +964,7 @@ body {
   left: 50%;
   top: 0;
   width: 2px;
-  height: 118px;
+  height: 112px;
   transform: translateX(-50%);
   border-radius: 999px;
   background: linear-gradient(
@@ -940,44 +975,29 @@ body {
     rgba(74, 222, 128, 0) 100%
   );
   box-shadow: 0 0 14px rgba(74, 222, 128, 0.65);
-  transition: top 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  transition:
+    top 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.52s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .step-row {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   display: grid;
   grid-template-columns: 1fr 84px 1fr;
   align-items: center;
-  min-height: 152px;
-  padding: 32px 44px;
+  min-height: clamp(118px, 16vh, 146px);
+  padding: clamp(20px, 2.8vh, 30px) 44px;
   border-radius: 36px;
   border: 1px solid transparent;
   background-color: transparent;
   cursor: pointer;
   outline: none;
-  transition:
-    background-color 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.step-row:hover:not(.is-active) {
-  background-color: rgba(255, 255, 255, 0.02);
-  border-color: rgba(255, 255, 255, 0.05);
+  transition: border-color 0.25s ease;
 }
 
 .step-row:focus-visible {
   border-color: rgba(74, 222, 128, 0.45);
-}
-
-.step-row.is-active {
-  background: linear-gradient(180deg, #101411 0%, #0b0e0c 100%);
-  border-color: rgba(74, 222, 128, 0.22);
-  box-shadow:
-    0 22px 54px rgba(0, 0, 0, 0.62),
-    0 0 42px rgba(74, 222, 128, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.065);
 }
 
 /* Visual Side (Icon Squircle + Step Number Pill) */
@@ -1201,9 +1221,26 @@ body {
   }
 }
 
+@media (max-width: 720px), (max-height: 620px) {
+  .steps-section {
+    height: auto;
+    padding-bottom: 96px;
+  }
+
+  .steps-sticky {
+    position: static;
+    min-height: 0;
+    padding: 0;
+  }
+}
+
 @media (max-width: 720px) {
   .steps-timeline {
     gap: 16px;
+  }
+
+  .steps-active-pill {
+    border-radius: 26px;
   }
 
   .steps-spine {
