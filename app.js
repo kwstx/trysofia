@@ -1,5 +1,5 @@
 /**
- * ready. — Interactive Dot-Matrix Background & Live API Code Playground
+ * sofia. — Interactive Dot-Matrix Background & Live API Code Playground
  */
 
 (() => {
@@ -333,10 +333,10 @@
       endpoint: '/v1/messages',
       node: {
         html: `<span class="tk-kw">const</span> <span class="tk-id">key</span> <span class="tk-op">=</span> <span class="tk-id">crypto.randomUUID</span><span class="tk-op">();</span> <span class="tk-cm">// make it once; reuse it if you retry</span>
-<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span><span class="tk-str">"https://api.tryready.com/v1/messages"</span><span class="tk-op">, {</span>
+<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span><span class="tk-str">"https://api.trysofia.com/v1/messages"</span><span class="tk-op">, {</span>
   <span class="tk-id">method</span><span class="tk-op">:</span> <span class="tk-str">"POST"</span><span class="tk-op">,</span>
   <span class="tk-id">headers</span><span class="tk-op">: {</span>
-    <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+    <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.SOFIA_API_KEY</span><span class="tk-op">,</span>
     <span class="tk-key">"Idempotency-Key"</span><span class="tk-op">:</span> <span class="tk-id">key</span><span class="tk-op">,</span>
     <span class="tk-key">"Content-Type"</span><span class="tk-op">:</span> <span class="tk-str">"application/json"</span><span class="tk-op">,</span>
   <span class="tk-op">},</span>
@@ -349,10 +349,10 @@
 <span class="tk-op">});</span>
 <span class="tk-kw">const</span> <span class="tk-op">{</span> <span class="tk-id">data</span> <span class="tk-op">} =</span> <span class="tk-kw">await</span> <span class="tk-id">res.json</span><span class="tk-op">();</span>`,
         raw: `const key = crypto.randomUUID(); // make it once; reuse it if you retry
-const res = await fetch("https://api.tryready.com/v1/messages", {
+const res = await fetch("https://api.trysofia.com/v1/messages", {
   method: "POST",
   headers: {
-    "X-API-Key": process.env.READY_API_KEY,
+    "X-API-Key": process.env.SOFIA_API_KEY,
     "Idempotency-Key": key,
     "Content-Type": "application/json",
   },
@@ -366,8 +366,8 @@ const res = await fetch("https://api.tryready.com/v1/messages", {
 const { data } = await res.json();`,
       },
       curl: {
-        html: `<span class="tk-id">curl</span> <span class="tk-op">-X</span> <span class="tk-str">POST</span> <span class="tk-str">"https://api.tryready.com/v1/messages"</span> <span class="tk-op">\\</span>
-  <span class="tk-op">-H</span> <span class="tk-str">"X-API-Key: $READY_API_KEY"</span> <span class="tk-op">\\</span>
+        html: `<span class="tk-id">curl</span> <span class="tk-op">-X</span> <span class="tk-str">POST</span> <span class="tk-str">"https://api.trysofia.com/v1/messages"</span> <span class="tk-op">\\</span>
+  <span class="tk-op">-H</span> <span class="tk-str">"X-API-Key: $SOFIA_API_KEY"</span> <span class="tk-op">\\</span>
   <span class="tk-op">-H</span> <span class="tk-str">"Idempotency-Key: $(uuidgen)"</span> <span class="tk-op">\\</span>
   <span class="tk-op">-H</span> <span class="tk-str">"Content-Type: application/json"</span> <span class="tk-op">\\</span>
   <span class="tk-op">-d</span> <span class="tk-op">'{</span>
@@ -375,8 +375,8 @@ const { data } = await res.json();`,
     <span class="tk-key">"body"</span><span class="tk-op">:</span> <span class="tk-str">"Hi Jordan, see you Thursday at 3pm."</span><span class="tk-op">,</span>
     <span class="tk-key">"consent_attested"</span><span class="tk-op">:</span> <span class="tk-bool">true</span>
   <span class="tk-op">}'</span>`,
-        raw: `curl -X POST "https://api.tryready.com/v1/messages" \\
-  -H "X-API-Key: $READY_API_KEY" \\
+        raw: `curl -X POST "https://api.trysofia.com/v1/messages" \\
+  -H "X-API-Key: $SOFIA_API_KEY" \\
   -H "Idempotency-Key: $(uuidgen)" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -390,9 +390,9 @@ const { data } = await res.json();`,
 
 <span class="tk-id">key</span> <span class="tk-op">=</span> <span class="tk-id">str</span><span class="tk-op">(</span><span class="tk-id">uuid.uuid4</span><span class="tk-op">())</span> <span class="tk-cm"># make it once; reuse it if you retry</span>
 <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-id">httpx.post</span><span class="tk-op">(</span>
-    <span class="tk-str">"https://api.tryready.com/v1/messages"</span><span class="tk-op">,</span>
+    <span class="tk-str">"https://api.trysofia.com/v1/messages"</span><span class="tk-op">,</span>
     <span class="tk-id">headers</span><span class="tk-op">={</span>
-        <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">os.environ</span><span class="tk-op">[</span><span class="tk-str">"READY_API_KEY"</span><span class="tk-op">],</span>
+        <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">os.environ</span><span class="tk-op">[</span><span class="tk-str">"SOFIA_API_KEY"</span><span class="tk-op">],</span>
         <span class="tk-key">"Idempotency-Key"</span><span class="tk-op">:</span> <span class="tk-id">key</span><span class="tk-op">,</span>
     <span class="tk-op">},</span>
     <span class="tk-id">timeout</span><span class="tk-op">=</span><span class="tk-num">35.0</span><span class="tk-op">,</span>
@@ -407,9 +407,9 @@ const { data } = await res.json();`,
 
 key = str(uuid.uuid4()) # make it once; reuse it if you retry
 res = httpx.post(
-    "https://api.tryready.com/v1/messages",
+    "https://api.trysofia.com/v1/messages",
     headers={
-        "X-API-Key": os.environ["READY_API_KEY"],
+        "X-API-Key": os.environ["SOFIA_API_KEY"],
         "Idempotency-Key": key,
     },
     timeout=35.0,
@@ -440,10 +440,10 @@ data = res.json()["data"]`,
       endpoint: '/v1/messages',
       node: {
         html: `<span class="tk-kw">const</span> <span class="tk-id">key</span> <span class="tk-op">=</span> <span class="tk-id">crypto.randomUUID</span><span class="tk-op">();</span> <span class="tk-cm">// make it once; reuse it if you retry</span>
-<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span><span class="tk-str">"https://api.tryready.com/v1/messages"</span><span class="tk-op">, {</span>
+<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span><span class="tk-str">"https://api.trysofia.com/v1/messages"</span><span class="tk-op">, {</span>
   <span class="tk-id">method</span><span class="tk-op">:</span> <span class="tk-str">"POST"</span><span class="tk-op">,</span>
   <span class="tk-id">headers</span><span class="tk-op">: {</span>
-    <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+    <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.SOFIA_API_KEY</span><span class="tk-op">,</span>
     <span class="tk-key">"Idempotency-Key"</span><span class="tk-op">:</span> <span class="tk-id">key</span><span class="tk-op">,</span>
     <span class="tk-key">"Content-Type"</span><span class="tk-op">:</span> <span class="tk-str">"application/json"</span><span class="tk-op">,</span>
   <span class="tk-op">},</span>
@@ -457,10 +457,10 @@ data = res.json()["data"]`,
 <span class="tk-op">});</span>
 <span class="tk-kw">const</span> <span class="tk-op">{</span> <span class="tk-id">data</span> <span class="tk-op">} =</span> <span class="tk-kw">await</span> <span class="tk-id">res.json</span><span class="tk-op">();</span>`,
         raw: `const key = crypto.randomUUID(); // make it once; reuse it if you retry
-const res = await fetch("https://api.tryready.com/v1/messages", {
+const res = await fetch("https://api.trysofia.com/v1/messages", {
   method: "POST",
   headers: {
-    "X-API-Key": process.env.READY_API_KEY,
+    "X-API-Key": process.env.SOFIA_API_KEY,
     "Idempotency-Key": key,
     "Content-Type": "application/json",
   },
@@ -475,8 +475,8 @@ const res = await fetch("https://api.tryready.com/v1/messages", {
 const { data } = await res.json();`,
       },
       curl: {
-        html: `<span class="tk-id">curl</span> <span class="tk-op">-X</span> <span class="tk-str">POST</span> <span class="tk-str">"https://api.tryready.com/v1/messages"</span> <span class="tk-op">\\</span>
-  <span class="tk-op">-H</span> <span class="tk-str">"X-API-Key: $READY_API_KEY"</span> <span class="tk-op">\\</span>
+        html: `<span class="tk-id">curl</span> <span class="tk-op">-X</span> <span class="tk-str">POST</span> <span class="tk-str">"https://api.trysofia.com/v1/messages"</span> <span class="tk-op">\\</span>
+  <span class="tk-op">-H</span> <span class="tk-str">"X-API-Key: $SOFIA_API_KEY"</span> <span class="tk-op">\\</span>
   <span class="tk-op">-H</span> <span class="tk-str">"Content-Type: application/json"</span> <span class="tk-op">\\</span>
   <span class="tk-op">-d</span> <span class="tk-op">'{</span>
     <span class="tk-key">"to"</span><span class="tk-op">:</span> <span class="tk-str">"+12125550199"</span><span class="tk-op">,</span>
@@ -484,8 +484,8 @@ const { data } = await res.json();`,
     <span class="tk-key">"media_urls"</span><span class="tk-op">: [</span><span class="tk-str">"https://cdn.example.com/receipt-4821.png"</span><span class="tk-op">],</span>
     <span class="tk-key">"consent_attested"</span><span class="tk-op">:</span> <span class="tk-bool">true</span>
   <span class="tk-op">}'</span>`,
-        raw: `curl -X POST "https://api.tryready.com/v1/messages" \\
-  -H "X-API-Key: $READY_API_KEY" \\
+        raw: `curl -X POST "https://api.trysofia.com/v1/messages" \\
+  -H "X-API-Key: $SOFIA_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{
     "to": "+12125550199",
@@ -498,8 +498,8 @@ const { data } = await res.json();`,
         html: `<span class="tk-kw">import</span> <span class="tk-id">os, uuid, httpx</span>
 
 <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-id">httpx.post</span><span class="tk-op">(</span>
-    <span class="tk-str">"https://api.tryready.com/v1/messages"</span><span class="tk-op">,</span>
-    <span class="tk-id">headers</span><span class="tk-op">={</span><span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">os.environ</span><span class="tk-op">[</span><span class="tk-str">"READY_API_KEY"</span><span class="tk-op">]},</span>
+    <span class="tk-str">"https://api.trysofia.com/v1/messages"</span><span class="tk-op">,</span>
+    <span class="tk-id">headers</span><span class="tk-op">={</span><span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">os.environ</span><span class="tk-op">[</span><span class="tk-str">"SOFIA_API_KEY"</span><span class="tk-op">]},</span>
     <span class="tk-id">json</span><span class="tk-op">={</span>
         <span class="tk-key">"to"</span><span class="tk-op">:</span> <span class="tk-str">"+12125550199"</span><span class="tk-op">,</span>
         <span class="tk-key">"body"</span><span class="tk-op">:</span> <span class="tk-str">"Your receipt for Order #4821 is attached."</span><span class="tk-op">,</span>
@@ -510,8 +510,8 @@ const { data } = await res.json();`,
         raw: `import os, uuid, httpx
 
 res = httpx.post(
-    "https://api.tryready.com/v1/messages",
-    headers={"X-API-Key": os.environ["READY_API_KEY"]},
+    "https://api.trysofia.com/v1/messages",
+    headers={"X-API-Key": os.environ["SOFIA_API_KEY"]},
     json={
         "to": "+12125550199",
         "body": "Your receipt for Order #4821 is attached.",
@@ -539,10 +539,10 @@ res = httpx.post(
       endpoint: '/v1/messages',
       node: {
         html: `<span class="tk-kw">const</span> <span class="tk-id">key</span> <span class="tk-op">=</span> <span class="tk-id">crypto.randomUUID</span><span class="tk-op">();</span> <span class="tk-cm">// make it once; reuse it if you retry</span>
-<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span><span class="tk-str">"https://api.tryready.com/v1/messages"</span><span class="tk-op">, {</span>
+<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span><span class="tk-str">"https://api.trysofia.com/v1/messages"</span><span class="tk-op">, {</span>
   <span class="tk-id">method</span><span class="tk-op">:</span> <span class="tk-str">"POST"</span><span class="tk-op">,</span>
   <span class="tk-id">headers</span><span class="tk-op">: {</span>
-    <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+    <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.SOFIA_API_KEY</span><span class="tk-op">,</span>
     <span class="tk-key">"Idempotency-Key"</span><span class="tk-op">:</span> <span class="tk-id">key</span><span class="tk-op">,</span>
     <span class="tk-key">"Content-Type"</span><span class="tk-op">:</span> <span class="tk-str">"application/json"</span><span class="tk-op">,</span>
   <span class="tk-op">},</span>
@@ -556,10 +556,10 @@ res = httpx.post(
 <span class="tk-op">});</span>
 <span class="tk-kw">const</span> <span class="tk-op">{</span> <span class="tk-id">data</span> <span class="tk-op">} =</span> <span class="tk-kw">await</span> <span class="tk-id">res.json</span><span class="tk-op">();</span>`,
         raw: `const key = crypto.randomUUID(); // make it once; reuse it if you retry
-const res = await fetch("https://api.tryready.com/v1/messages", {
+const res = await fetch("https://api.trysofia.com/v1/messages", {
   method: "POST",
   headers: {
-    "X-API-Key": process.env.READY_API_KEY,
+    "X-API-Key": process.env.SOFIA_API_KEY,
     "Idempotency-Key": key,
     "Content-Type": "application/json",
   },
@@ -574,8 +574,8 @@ const res = await fetch("https://api.tryready.com/v1/messages", {
 const { data } = await res.json();`,
       },
       curl: {
-        html: `<span class="tk-id">curl</span> <span class="tk-op">-X</span> <span class="tk-str">POST</span> <span class="tk-str">"https://api.tryready.com/v1/messages"</span> <span class="tk-op">\\</span>
-  <span class="tk-op">-H</span> <span class="tk-str">"X-API-Key: $READY_API_KEY"</span> <span class="tk-op">\\</span>
+        html: `<span class="tk-id">curl</span> <span class="tk-op">-X</span> <span class="tk-str">POST</span> <span class="tk-str">"https://api.trysofia.com/v1/messages"</span> <span class="tk-op">\\</span>
+  <span class="tk-op">-H</span> <span class="tk-str">"X-API-Key: $SOFIA_API_KEY"</span> <span class="tk-op">\\</span>
   <span class="tk-op">-H</span> <span class="tk-str">"Content-Type: application/json"</span> <span class="tk-op">\\</span>
   <span class="tk-op">-d</span> <span class="tk-op">'{</span>
     <span class="tk-key">"channel"</span><span class="tk-op">:</span> <span class="tk-str">"imessage"</span><span class="tk-op">,</span>
@@ -583,8 +583,8 @@ const { data } = await res.json();`,
     <span class="tk-key">"body"</span><span class="tk-op">:</span> <span class="tk-str">"Hi Jordan — your onboarding call starts in 10m."</span><span class="tk-op">,</span>
     <span class="tk-key">"fallback_sms"</span><span class="tk-op">:</span> <span class="tk-bool">true</span>
   <span class="tk-op">}'</span>`,
-        raw: `curl -X POST "https://api.tryready.com/v1/messages" \\
-  -H "X-API-Key: $READY_API_KEY" \\
+        raw: `curl -X POST "https://api.trysofia.com/v1/messages" \\
+  -H "X-API-Key: $SOFIA_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{
     "channel": "imessage",
@@ -597,8 +597,8 @@ const { data } = await res.json();`,
         html: `<span class="tk-kw">import</span> <span class="tk-id">os, httpx</span>
 
 <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-id">httpx.post</span><span class="tk-op">(</span>
-    <span class="tk-str">"https://api.tryready.com/v1/messages"</span><span class="tk-op">,</span>
-    <span class="tk-id">headers</span><span class="tk-op">={</span><span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">os.environ</span><span class="tk-op">[</span><span class="tk-str">"READY_API_KEY"</span><span class="tk-op">]},</span>
+    <span class="tk-str">"https://api.trysofia.com/v1/messages"</span><span class="tk-op">,</span>
+    <span class="tk-id">headers</span><span class="tk-op">={</span><span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">os.environ</span><span class="tk-op">[</span><span class="tk-str">"SOFIA_API_KEY"</span><span class="tk-op">]},</span>
     <span class="tk-id">json</span><span class="tk-op">={</span>
         <span class="tk-key">"channel"</span><span class="tk-op">:</span> <span class="tk-str">"imessage"</span><span class="tk-op">,</span>
         <span class="tk-key">"to"</span><span class="tk-op">:</span> <span class="tk-str">"+12125550199"</span><span class="tk-op">,</span>
@@ -609,8 +609,8 @@ const { data } = await res.json();`,
         raw: `import os, httpx
 
 res = httpx.post(
-    "https://api.tryready.com/v1/messages",
-    headers={"X-API-Key": os.environ["READY_API_KEY"]},
+    "https://api.trysofia.com/v1/messages",
+    headers={"X-API-Key": os.environ["SOFIA_API_KEY"]},
     json={
         "channel": "imessage",
         "to": "+12125550199",
@@ -716,11 +716,11 @@ res = httpx.post(
           node: {
             html: `<span class="tk-kw">const</span> <span class="tk-id">key</span> <span class="tk-op">=</span> <span class="tk-id">crypto.randomUUID</span><span class="tk-op">();</span> <span class="tk-cm">// make it once; reuse it if you retry</span>
 <span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span>
-  <span class="tk-str">"https://api.tryready.com/v1/messages"</span><span class="tk-op">,</span>
+  <span class="tk-str">"https://api.trysofia.com/v1/messages"</span><span class="tk-op">,</span>
   <span class="tk-op">{</span>
     <span class="tk-id">method</span><span class="tk-op">:</span> <span class="tk-str">"POST"</span><span class="tk-op">,</span>
     <span class="tk-id">headers</span><span class="tk-op">: {</span>
-      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.SOFIA_API_KEY</span><span class="tk-op">,</span>
       <span class="tk-key">"Idempotency-Key"</span><span class="tk-op">:</span> <span class="tk-id">key</span><span class="tk-op">,</span>
       <span class="tk-key">"X-Sub-Account-Id"</span><span class="tk-op">:</span> <span class="tk-str">"5120"</span><span class="tk-op">,</span>
       <span class="tk-key">"Content-Type"</span><span class="tk-op">:</span> <span class="tk-str">"application/json"</span><span class="tk-op">,</span>
@@ -735,11 +735,11 @@ res = httpx.post(
 <span class="tk-op">);</span>`,
             raw: `const key = crypto.randomUUID(); // make it once; reuse it if you retry
 const res = await fetch(
-  "https://api.tryready.com/v1/messages",
+  "https://api.trysofia.com/v1/messages",
   {
     method: "POST",
     headers: {
-      "X-API-Key": process.env.READY_API_KEY,
+      "X-API-Key": process.env.SOFIA_API_KEY,
       "Idempotency-Key": key,
       "X-Sub-Account-Id": "5120",
       "Content-Type": "application/json",
@@ -754,8 +754,8 @@ const res = await fetch(
 );`,
           },
           curl: {
-            html: `<span class="tk-id">curl</span> <span class="tk-op">-X</span> <span class="tk-str">POST</span> <span class="tk-str">"https://api.tryready.com/v1/messages"</span> <span class="tk-op">\\</span>
-  <span class="tk-op">-H</span> <span class="tk-str">"X-API-Key: $READY_API_KEY"</span> <span class="tk-op">\\</span>
+            html: `<span class="tk-id">curl</span> <span class="tk-op">-X</span> <span class="tk-str">POST</span> <span class="tk-str">"https://api.trysofia.com/v1/messages"</span> <span class="tk-op">\\</span>
+  <span class="tk-op">-H</span> <span class="tk-str">"X-API-Key: $SOFIA_API_KEY"</span> <span class="tk-op">\\</span>
   <span class="tk-op">-H</span> <span class="tk-str">"X-Sub-Account-Id: 5120"</span> <span class="tk-op">\\</span>
   <span class="tk-op">-H</span> <span class="tk-str">"Content-Type: application/json"</span> <span class="tk-op">\\</span>
   <span class="tk-op">-d</span> <span class="tk-op">'{</span>
@@ -763,8 +763,8 @@ const res = await fetch(
     <span class="tk-key">"body"</span><span class="tk-op">:</span> <span class="tk-str">"Your order #1042 has shipped."</span><span class="tk-op">,</span>
     <span class="tk-key">"consent_attested"</span><span class="tk-op">:</span> <span class="tk-bool">true</span>
   <span class="tk-op">}'</span>`,
-            raw: `curl -X POST "https://api.tryready.com/v1/messages" \\
-  -H "X-API-Key: $READY_API_KEY" \\
+            raw: `curl -X POST "https://api.trysofia.com/v1/messages" \\
+  -H "X-API-Key: $SOFIA_API_KEY" \\
   -H "X-Sub-Account-Id: 5120" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -777,9 +777,9 @@ const res = await fetch(
             html: `<span class="tk-kw">import</span> <span class="tk-id">os, uuid, httpx</span>
 
 <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-id">httpx.post</span><span class="tk-op">(</span>
-    <span class="tk-str">"https://api.tryready.com/v1/messages"</span><span class="tk-op">,</span>
+    <span class="tk-str">"https://api.trysofia.com/v1/messages"</span><span class="tk-op">,</span>
     <span class="tk-id">headers</span><span class="tk-op">={</span>
-        <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">os.environ</span><span class="tk-op">[</span><span class="tk-str">"READY_API_KEY"</span><span class="tk-op">],</span>
+        <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">os.environ</span><span class="tk-op">[</span><span class="tk-str">"SOFIA_API_KEY"</span><span class="tk-op">],</span>
         <span class="tk-key">"Idempotency-Key"</span><span class="tk-op">:</span> <span class="tk-id">str</span><span class="tk-op">(</span><span class="tk-id">uuid.uuid4</span><span class="tk-op">()),</span>
         <span class="tk-key">"X-Sub-Account-Id"</span><span class="tk-op">:</span> <span class="tk-str">"5120"</span><span class="tk-op">,</span>
     <span class="tk-op">},</span>
@@ -792,9 +792,9 @@ const res = await fetch(
             raw: `import os, uuid, httpx
 
 res = httpx.post(
-    "https://api.tryready.com/v1/messages",
+    "https://api.trysofia.com/v1/messages",
     headers={
-        "X-API-Key": os.environ["READY_API_KEY"],
+        "X-API-Key": os.environ["SOFIA_API_KEY"],
         "Idempotency-Key": str(uuid.uuid4()),
         "X-Sub-Account-Id": "5120",
     },
@@ -819,11 +819,11 @@ res = httpx.post(
           status: '200',
           node: {
             html: `<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span>
-  <span class="tk-str">"https://api.tryready.com/v1/messages"</span><span class="tk-op">,</span>
+  <span class="tk-str">"https://api.trysofia.com/v1/messages"</span><span class="tk-op">,</span>
   <span class="tk-op">{</span>
     <span class="tk-id">method</span><span class="tk-op">:</span> <span class="tk-str">"POST"</span><span class="tk-op">,</span>
     <span class="tk-id">headers</span><span class="tk-op">: {</span>
-      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.SOFIA_API_KEY</span><span class="tk-op">,</span>
       <span class="tk-key">"X-Sub-Account-Id"</span><span class="tk-op">:</span> <span class="tk-str">"5120"</span><span class="tk-op">,</span>
       <span class="tk-key">"Content-Type"</span><span class="tk-op">:</span> <span class="tk-str">"application/json"</span><span class="tk-op">,</span>
     <span class="tk-op">},</span>
@@ -835,10 +835,10 @@ res = httpx.post(
     <span class="tk-op">}),</span>
   <span class="tk-op">},</span>
 <span class="tk-op">);</span>`,
-            raw: `const res = await fetch("https://api.tryready.com/v1/messages", {
+            raw: `const res = await fetch("https://api.trysofia.com/v1/messages", {
   method: "POST",
   headers: {
-    "X-API-Key": process.env.READY_API_KEY,
+    "X-API-Key": process.env.SOFIA_API_KEY,
     "X-Sub-Account-Id": "5120",
     "Content-Type": "application/json",
   },
@@ -864,11 +864,11 @@ res = httpx.post(
           status: '200',
           node: {
             html: `<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span>
-  <span class="tk-str">"https://api.tryready.com/v1/messages"</span><span class="tk-op">,</span>
+  <span class="tk-str">"https://api.trysofia.com/v1/messages"</span><span class="tk-op">,</span>
   <span class="tk-op">{</span>
     <span class="tk-id">method</span><span class="tk-op">:</span> <span class="tk-str">"POST"</span><span class="tk-op">,</span>
     <span class="tk-id">headers</span><span class="tk-op">: {</span>
-      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.SOFIA_API_KEY</span><span class="tk-op">,</span>
       <span class="tk-key">"X-Sub-Account-Id"</span><span class="tk-op">:</span> <span class="tk-str">"5120"</span><span class="tk-op">,</span>
       <span class="tk-key">"Content-Type"</span><span class="tk-op">:</span> <span class="tk-str">"application/json"</span><span class="tk-op">,</span>
     <span class="tk-op">},</span>
@@ -880,10 +880,10 @@ res = httpx.post(
     <span class="tk-op">}),</span>
   <span class="tk-op">},</span>
 <span class="tk-op">);</span>`,
-            raw: `const res = await fetch("https://api.tryready.com/v1/messages", {
+            raw: `const res = await fetch("https://api.trysofia.com/v1/messages", {
   method: "POST",
   headers: {
-    "X-API-Key": process.env.READY_API_KEY,
+    "X-API-Key": process.env.SOFIA_API_KEY,
     "X-Sub-Account-Id": "5120",
     "Content-Type": "application/json",
   },
@@ -910,11 +910,11 @@ res = httpx.post(
           status: '202',
           node: {
             html: `<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span>
-  <span class="tk-str">"https://api.tryready.com/v1/messages/bulk"</span><span class="tk-op">,</span>
+  <span class="tk-str">"https://api.trysofia.com/v1/messages/bulk"</span><span class="tk-op">,</span>
   <span class="tk-op">{</span>
     <span class="tk-id">method</span><span class="tk-op">:</span> <span class="tk-str">"POST"</span><span class="tk-op">,</span>
     <span class="tk-id">headers</span><span class="tk-op">: {</span>
-      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.SOFIA_API_KEY</span><span class="tk-op">,</span>
       <span class="tk-key">"X-Sub-Account-Id"</span><span class="tk-op">:</span> <span class="tk-str">"5120"</span><span class="tk-op">,</span>
       <span class="tk-key">"Content-Type"</span><span class="tk-op">:</span> <span class="tk-str">"application/json"</span><span class="tk-op">,</span>
     <span class="tk-op">},</span>
@@ -925,10 +925,10 @@ res = httpx.post(
     <span class="tk-op">}),</span>
   <span class="tk-op">},</span>
 <span class="tk-op">);</span>`,
-            raw: `const res = await fetch("https://api.tryready.com/v1/messages/bulk", {
+            raw: `const res = await fetch("https://api.trysofia.com/v1/messages/bulk", {
   method: "POST",
   headers: {
-    "X-API-Key": process.env.READY_API_KEY,
+    "X-API-Key": process.env.SOFIA_API_KEY,
     "X-Sub-Account-Id": "5120",
     "Content-Type": "application/json",
   },
@@ -953,11 +953,11 @@ res = httpx.post(
           status: '200',
           node: {
             html: `<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span>
-  <span class="tk-str">"https://api.tryready.com/v1/calls/forward"</span><span class="tk-op">,</span>
+  <span class="tk-str">"https://api.trysofia.com/v1/calls/forward"</span><span class="tk-op">,</span>
   <span class="tk-op">{</span>
     <span class="tk-id">method</span><span class="tk-op">:</span> <span class="tk-str">"POST"</span><span class="tk-op">,</span>
     <span class="tk-id">headers</span><span class="tk-op">: {</span>
-      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.SOFIA_API_KEY</span><span class="tk-op">,</span>
       <span class="tk-key">"X-Sub-Account-Id"</span><span class="tk-op">:</span> <span class="tk-str">"5120"</span><span class="tk-op">,</span>
       <span class="tk-key">"Content-Type"</span><span class="tk-op">:</span> <span class="tk-str">"application/json"</span><span class="tk-op">,</span>
     <span class="tk-op">},</span>
@@ -967,10 +967,10 @@ res = httpx.post(
     <span class="tk-op">}),</span>
   <span class="tk-op">},</span>
 <span class="tk-op">);</span>`,
-            raw: `const res = await fetch("https://api.tryready.com/v1/calls/forward", {
+            raw: `const res = await fetch("https://api.trysofia.com/v1/calls/forward", {
   method: "POST",
   headers: {
-    "X-API-Key": process.env.READY_API_KEY,
+    "X-API-Key": process.env.SOFIA_API_KEY,
     "X-Sub-Account-Id": "5120",
     "Content-Type": "application/json",
   },
@@ -994,17 +994,17 @@ res = httpx.post(
           status: '200',
           node: {
             html: `<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span>
-  <span class="tk-str">"https://api.tryready.com/v1/messages/replies?limit=10"</span><span class="tk-op">,</span>
+  <span class="tk-str">"https://api.trysofia.com/v1/messages/replies?limit=10"</span><span class="tk-op">,</span>
   <span class="tk-op">{</span>
     <span class="tk-id">headers</span><span class="tk-op">: {</span>
-      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.SOFIA_API_KEY</span><span class="tk-op">,</span>
       <span class="tk-key">"X-Sub-Account-Id"</span><span class="tk-op">:</span> <span class="tk-str">"5120"</span><span class="tk-op">,</span>
     <span class="tk-op">},</span>
   <span class="tk-op">},</span>
 <span class="tk-op">);</span>`,
-            raw: `const res = await fetch("https://api.tryready.com/v1/messages/replies?limit=10", {
+            raw: `const res = await fetch("https://api.trysofia.com/v1/messages/replies?limit=10", {
   headers: {
-    "X-API-Key": process.env.READY_API_KEY,
+    "X-API-Key": process.env.SOFIA_API_KEY,
     "X-Sub-Account-Id": "5120",
   },
 });`,
@@ -1032,17 +1032,17 @@ res = httpx.post(
           status: '200',
           node: {
             html: `<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span>
-  <span class="tk-str">"https://api.tryready.com/v1/numbers/available?area_code=212"</span><span class="tk-op">,</span>
+  <span class="tk-str">"https://api.trysofia.com/v1/numbers/available?area_code=212"</span><span class="tk-op">,</span>
   <span class="tk-op">{</span>
     <span class="tk-id">headers</span><span class="tk-op">: {</span>
-      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.SOFIA_API_KEY</span><span class="tk-op">,</span>
       <span class="tk-key">"X-Sub-Account-Id"</span><span class="tk-op">:</span> <span class="tk-str">"5120"</span><span class="tk-op">,</span>
     <span class="tk-op">},</span>
   <span class="tk-op">},</span>
 <span class="tk-op">);</span>`,
-            raw: `const res = await fetch("https://api.tryready.com/v1/numbers/available?area_code=212", {
+            raw: `const res = await fetch("https://api.trysofia.com/v1/numbers/available?area_code=212", {
   headers: {
-    "X-API-Key": process.env.READY_API_KEY,
+    "X-API-Key": process.env.SOFIA_API_KEY,
     "X-Sub-Account-Id": "5120",
   },
 });`,
@@ -1061,21 +1061,21 @@ res = httpx.post(
           status: '201',
           node: {
             html: `<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span>
-  <span class="tk-str">"https://api.tryready.com/v1/numbers"</span><span class="tk-op">,</span>
+  <span class="tk-str">"https://api.trysofia.com/v1/numbers"</span><span class="tk-op">,</span>
   <span class="tk-op">{</span>
     <span class="tk-id">method</span><span class="tk-op">:</span> <span class="tk-str">"POST"</span><span class="tk-op">,</span>
     <span class="tk-id">headers</span><span class="tk-op">: {</span>
-      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.SOFIA_API_KEY</span><span class="tk-op">,</span>
       <span class="tk-key">"X-Sub-Account-Id"</span><span class="tk-op">:</span> <span class="tk-str">"5120"</span><span class="tk-op">,</span>
       <span class="tk-key">"Content-Type"</span><span class="tk-op">:</span> <span class="tk-str">"application/json"</span><span class="tk-op">,</span>
     <span class="tk-op">},</span>
     <span class="tk-id">body</span><span class="tk-op">:</span> <span class="tk-id">JSON.stringify</span><span class="tk-op">({</span> <span class="tk-id">number</span><span class="tk-op">:</span> <span class="tk-str">"+12125550148"</span> <span class="tk-op">}),</span>
   <span class="tk-op">},</span>
 <span class="tk-op">);</span>`,
-            raw: `const res = await fetch("https://api.tryready.com/v1/numbers", {
+            raw: `const res = await fetch("https://api.trysofia.com/v1/numbers", {
   method: "POST",
   headers: {
-    "X-API-Key": process.env.READY_API_KEY,
+    "X-API-Key": process.env.SOFIA_API_KEY,
     "X-Sub-Account-Id": "5120",
     "Content-Type": "application/json",
   },
@@ -1096,17 +1096,17 @@ res = httpx.post(
           status: '200',
           node: {
             html: `<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span>
-  <span class="tk-str">"https://api.tryready.com/v1/numbers"</span><span class="tk-op">,</span>
+  <span class="tk-str">"https://api.trysofia.com/v1/numbers"</span><span class="tk-op">,</span>
   <span class="tk-op">{</span>
     <span class="tk-id">headers</span><span class="tk-op">: {</span>
-      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.SOFIA_API_KEY</span><span class="tk-op">,</span>
       <span class="tk-key">"X-Sub-Account-Id"</span><span class="tk-op">:</span> <span class="tk-str">"5120"</span><span class="tk-op">,</span>
     <span class="tk-op">},</span>
   <span class="tk-op">},</span>
 <span class="tk-op">);</span>`,
-            raw: `const res = await fetch("https://api.tryready.com/v1/numbers", {
+            raw: `const res = await fetch("https://api.trysofia.com/v1/numbers", {
   headers: {
-    "X-API-Key": process.env.READY_API_KEY,
+    "X-API-Key": process.env.SOFIA_API_KEY,
     "X-Sub-Account-Id": "5120",
   },
 });`,
@@ -1133,11 +1133,11 @@ res = httpx.post(
           status: '201',
           node: {
             html: `<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span>
-  <span class="tk-str">"https://api.tryready.com/v1/registrations/brands"</span><span class="tk-op">,</span>
+  <span class="tk-str">"https://api.trysofia.com/v1/registrations/brands"</span><span class="tk-op">,</span>
   <span class="tk-op">{</span>
     <span class="tk-id">method</span><span class="tk-op">:</span> <span class="tk-str">"POST"</span><span class="tk-op">,</span>
     <span class="tk-id">headers</span><span class="tk-op">: {</span>
-      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.SOFIA_API_KEY</span><span class="tk-op">,</span>
       <span class="tk-key">"X-Sub-Account-Id"</span><span class="tk-op">:</span> <span class="tk-str">"5120"</span><span class="tk-op">,</span>
       <span class="tk-key">"Content-Type"</span><span class="tk-op">:</span> <span class="tk-str">"application/json"</span><span class="tk-op">,</span>
     <span class="tk-op">},</span>
@@ -1148,10 +1148,10 @@ res = httpx.post(
     <span class="tk-op">}),</span>
   <span class="tk-op">},</span>
 <span class="tk-op">);</span>`,
-            raw: `const res = await fetch("https://api.tryready.com/v1/registrations/brands", {
+            raw: `const res = await fetch("https://api.trysofia.com/v1/registrations/brands", {
   method: "POST",
   headers: {
-    "X-API-Key": process.env.READY_API_KEY,
+    "X-API-Key": process.env.SOFIA_API_KEY,
     "X-Sub-Account-Id": "5120",
     "Content-Type": "application/json",
   },
@@ -1176,11 +1176,11 @@ res = httpx.post(
           status: '201',
           node: {
             html: `<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span>
-  <span class="tk-str">"https://api.tryready.com/v1/registrations/campaigns"</span><span class="tk-op">,</span>
+  <span class="tk-str">"https://api.trysofia.com/v1/registrations/campaigns"</span><span class="tk-op">,</span>
   <span class="tk-op">{</span>
     <span class="tk-id">method</span><span class="tk-op">:</span> <span class="tk-str">"POST"</span><span class="tk-op">,</span>
     <span class="tk-id">headers</span><span class="tk-op">: {</span>
-      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.SOFIA_API_KEY</span><span class="tk-op">,</span>
       <span class="tk-key">"Content-Type"</span><span class="tk-op">:</span> <span class="tk-str">"application/json"</span><span class="tk-op">,</span>
     <span class="tk-op">},</span>
     <span class="tk-id">body</span><span class="tk-op">:</span> <span class="tk-id">JSON.stringify</span><span class="tk-op">({</span>
@@ -1189,10 +1189,10 @@ res = httpx.post(
     <span class="tk-op">}),</span>
   <span class="tk-op">},</span>
 <span class="tk-op">);</span>`,
-            raw: `const res = await fetch("https://api.tryready.com/v1/registrations/campaigns", {
+            raw: `const res = await fetch("https://api.trysofia.com/v1/registrations/campaigns", {
   method: "POST",
   headers: {
-    "X-API-Key": process.env.READY_API_KEY,
+    "X-API-Key": process.env.SOFIA_API_KEY,
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
@@ -1223,11 +1223,11 @@ res = httpx.post(
           status: '200',
           node: {
             html: `<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span>
-  <span class="tk-str">"https://api.tryready.com/v1/compliance/check"</span><span class="tk-op">,</span>
+  <span class="tk-str">"https://api.trysofia.com/v1/compliance/check"</span><span class="tk-op">,</span>
   <span class="tk-op">{</span>
     <span class="tk-id">method</span><span class="tk-op">:</span> <span class="tk-str">"POST"</span><span class="tk-op">,</span>
     <span class="tk-id">headers</span><span class="tk-op">: {</span>
-      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.SOFIA_API_KEY</span><span class="tk-op">,</span>
       <span class="tk-key">"Content-Type"</span><span class="tk-op">:</span> <span class="tk-str">"application/json"</span><span class="tk-op">,</span>
     <span class="tk-op">},</span>
     <span class="tk-id">body</span><span class="tk-op">:</span> <span class="tk-id">JSON.stringify</span><span class="tk-op">({</span>
@@ -1236,10 +1236,10 @@ res = httpx.post(
     <span class="tk-op">}),</span>
   <span class="tk-op">},</span>
 <span class="tk-op">);</span>`,
-            raw: `const res = await fetch("https://api.tryready.com/v1/compliance/check", {
+            raw: `const res = await fetch("https://api.trysofia.com/v1/compliance/check", {
   method: "POST",
   headers: {
-    "X-API-Key": process.env.READY_API_KEY,
+    "X-API-Key": process.env.SOFIA_API_KEY,
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
@@ -1263,17 +1263,17 @@ res = httpx.post(
           status: '200',
           node: {
             html: `<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span>
-  <span class="tk-str">"https://api.tryready.com/v1/compliance/opt-outs"</span><span class="tk-op">,</span>
+  <span class="tk-str">"https://api.trysofia.com/v1/compliance/opt-outs"</span><span class="tk-op">,</span>
   <span class="tk-op">{</span>
     <span class="tk-id">headers</span><span class="tk-op">: {</span>
-      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.SOFIA_API_KEY</span><span class="tk-op">,</span>
       <span class="tk-key">"X-Sub-Account-Id"</span><span class="tk-op">:</span> <span class="tk-str">"5120"</span><span class="tk-op">,</span>
     <span class="tk-op">},</span>
   <span class="tk-op">},</span>
 <span class="tk-op">);</span>`,
-            raw: `const res = await fetch("https://api.tryready.com/v1/compliance/opt-outs", {
+            raw: `const res = await fetch("https://api.trysofia.com/v1/compliance/opt-outs", {
   headers: {
-    "X-API-Key": process.env.READY_API_KEY,
+    "X-API-Key": process.env.SOFIA_API_KEY,
     "X-Sub-Account-Id": "5120",
   },
 });`,
@@ -1300,11 +1300,11 @@ res = httpx.post(
           status: '201',
           node: {
             html: `<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span>
-  <span class="tk-str">"https://api.tryready.com/v1/sub-accounts"</span><span class="tk-op">,</span>
+  <span class="tk-str">"https://api.trysofia.com/v1/sub-accounts"</span><span class="tk-op">,</span>
   <span class="tk-op">{</span>
     <span class="tk-id">method</span><span class="tk-op">:</span> <span class="tk-str">"POST"</span><span class="tk-op">,</span>
     <span class="tk-id">headers</span><span class="tk-op">: {</span>
-      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.SOFIA_API_KEY</span><span class="tk-op">,</span>
       <span class="tk-key">"Content-Type"</span><span class="tk-op">:</span> <span class="tk-str">"application/json"</span><span class="tk-op">,</span>
     <span class="tk-op">},</span>
     <span class="tk-id">body</span><span class="tk-op">:</span> <span class="tk-id">JSON.stringify</span><span class="tk-op">({</span>
@@ -1313,10 +1313,10 @@ res = httpx.post(
     <span class="tk-op">}),</span>
   <span class="tk-op">},</span>
 <span class="tk-op">);</span>`,
-            raw: `const res = await fetch("https://api.tryready.com/v1/sub-accounts", {
+            raw: `const res = await fetch("https://api.trysofia.com/v1/sub-accounts", {
   method: "POST",
   headers: {
-    "X-API-Key": process.env.READY_API_KEY,
+    "X-API-Key": process.env.SOFIA_API_KEY,
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
@@ -1339,15 +1339,15 @@ res = httpx.post(
           status: '200',
           node: {
             html: `<span class="tk-kw">const</span> <span class="tk-id">res</span> <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-id">fetch</span><span class="tk-op">(</span>
-  <span class="tk-str">"https://api.tryready.com/v1/sub-accounts/5120/usage"</span><span class="tk-op">,</span>
+  <span class="tk-str">"https://api.trysofia.com/v1/sub-accounts/5120/usage"</span><span class="tk-op">,</span>
   <span class="tk-op">{</span>
     <span class="tk-id">headers</span><span class="tk-op">: {</span>
-      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.READY_API_KEY</span><span class="tk-op">,</span>
+      <span class="tk-key">"X-API-Key"</span><span class="tk-op">:</span> <span class="tk-id">process.env.SOFIA_API_KEY</span><span class="tk-op">,</span>
     <span class="tk-op">},</span>
   <span class="tk-op">},</span>
 <span class="tk-op">);</span>`,
-            raw: `const res = await fetch("https://api.tryready.com/v1/sub-accounts/5120/usage", {
-  headers: { "X-API-Key": process.env.READY_API_KEY },
+            raw: `const res = await fetch("https://api.trysofia.com/v1/sub-accounts/5120/usage", {
+  headers: { "X-API-Key": process.env.SOFIA_API_KEY },
 });`,
           },
           response: `<span class="tk-op">{</span>
