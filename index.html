@@ -29,8 +29,36 @@
       <div class="nav-right">
         <a href="#signin" class="nav-signin">Sign in</a>
         <a href="#start" class="btn-white btn-nav">Start texting today</a>
+        <button
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileNavDrawer"
+        >
+          <svg class="icon-menu" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M2.5 5H15.5M2.5 9H15.5M2.5 13H15.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <svg class="icon-close" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M4 4L14 14M14 4L4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
       </div>
     </div>
+
+    <!-- Mobile Navigation Drawer (hidden on laptop/desktop) -->
+    <nav class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile navigation" aria-hidden="true">
+      <div class="mobile-nav-inner">
+        <a href="#playground" class="mobile-nav-link">Docs</a>
+        <a href="#api-reference" class="mobile-nav-link">API Suite</a>
+        <a href="#steps" class="mobile-nav-link">Migration</a>
+        <a href="#compare" class="mobile-nav-link">Compare</a>
+        <a href="#faq" class="mobile-nav-link">FAQs</a>
+        <div class="mobile-nav-divider" aria-hidden="true"></div>
+        <a href="#signin" class="mobile-nav-link mobile-nav-signin">Sign in</a>
+      </div>
+    </nav>
   </header>
 
   <!-- Main Framed Column with Vertical Rails & Interactive Dot-Matrix Background -->
@@ -479,47 +507,47 @@
               <div class="compare-body" id="compareTableBody" role="rowgroup">
                 <div class="compare-row" role="row">
                   <div class="compare-cell compare-col-feature" role="rowheader">Registration</div>
-                  <div class="compare-cell compare-col-legacy" role="cell">About six API steps, and you write the campaign</div>
+                  <div class="compare-cell compare-col-legacy" data-legacy-label="On Twilio" role="cell">About six API steps, and you write the campaign</div>
                   <div class="compare-cell compare-col-ready" role="cell">One call, and we file the rest</div>
                 </div>
                 <div class="compare-row" role="row">
                   <div class="compare-cell compare-col-feature" role="rowheader">Opt-in page</div>
-                  <div class="compare-cell compare-col-legacy" role="cell">You build and host it</div>
+                  <div class="compare-cell compare-col-legacy" data-legacy-label="On Twilio" role="cell">You build and host it</div>
                   <div class="compare-cell compare-col-ready" role="cell">We host it for you</div>
                 </div>
                 <div class="compare-row" role="row">
                   <div class="compare-cell compare-col-feature" role="rowheader">Numbers</div>
-                  <div class="compare-cell compare-col-legacy" role="cell">Twilio numbers</div>
+                  <div class="compare-cell compare-col-legacy" data-legacy-label="On Twilio" role="cell">Twilio numbers</div>
                   <div class="compare-cell compare-col-ready" role="cell">New numbers today, or we port yours</div>
                 </div>
                 <div class="compare-row" role="row">
                   <div class="compare-cell compare-col-feature" role="rowheader">Sending number</div>
-                  <div class="compare-cell compare-col-legacy" role="cell">A Messaging Service you set up and tune</div>
+                  <div class="compare-cell compare-col-legacy" data-legacy-label="On Twilio" role="cell">A Messaging Service you set up and tune</div>
                   <div class="compare-cell compare-col-ready" role="cell">Local number matching, an add-on you switch on in Numbers</div>
                 </div>
                 <div class="compare-row" role="row">
                   <div class="compare-cell compare-col-feature" role="rowheader">Webhooks</div>
-                  <div class="compare-cell compare-col-legacy" role="cell"><code class="compare-inline-code">StatusCallback</code>, plus a URL on each number</div>
+                  <div class="compare-cell compare-col-legacy" data-legacy-label="On Twilio" role="cell"><code class="compare-inline-code">StatusCallback</code>, plus a URL on each number</div>
                   <div class="compare-cell compare-col-ready" role="cell">One webhook for every message event</div>
                 </div>
                 <div class="compare-row" role="row">
                   <div class="compare-cell compare-col-feature" role="rowheader">Compliance</div>
-                  <div class="compare-cell compare-col-legacy" role="cell">STOP keywords handled</div>
+                  <div class="compare-cell compare-col-legacy" data-legacy-label="On Twilio" role="cell">STOP keywords handled</div>
                   <div class="compare-cell compare-col-ready" role="cell">Every text checked before it sends</div>
                 </div>
                 <div class="compare-row" role="row">
                   <div class="compare-cell compare-col-feature" role="rowheader">Testing</div>
-                  <div class="compare-cell compare-col-legacy" role="cell">Test credentials with magic numbers</div>
+                  <div class="compare-cell compare-col-legacy" data-legacy-label="On Twilio" role="cell">Test credentials with magic numbers</div>
                   <div class="compare-cell compare-col-ready" role="cell">Test keys that even simulate registration</div>
                 </div>
                 <div class="compare-row" role="row">
                   <div class="compare-cell compare-col-feature" role="rowheader">Billing</div>
-                  <div class="compare-cell compare-col-legacy" role="cell">You bill your users yourself</div>
+                  <div class="compare-cell compare-col-legacy" data-legacy-label="On Twilio" role="cell">You bill your users yourself</div>
                   <div class="compare-cell compare-col-ready" role="cell">Set each user's price, and we bill it through your Stripe or Whop</div>
                 </div>
                 <div class="compare-row" role="row">
                   <div class="compare-cell compare-col-feature" role="rowheader">Support</div>
-                  <div class="compare-cell compare-col-legacy" role="cell">Tickets and chat</div>
+                  <div class="compare-cell compare-col-legacy" data-legacy-label="On Twilio" role="cell">Tickets and chat</div>
                   <div class="compare-cell compare-col-ready" role="cell">A shared Slack channel with our team, once you're onboarded</div>
                 </div>
               </div>
@@ -775,6 +803,6 @@
     </footer>
   </main>
 
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>

@@ -1588,6 +1588,12 @@ res = httpx.post(
       updateFromScroll();
       syncVisuals();
     });
+    window.addEventListener('load', syncVisuals);
+
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => syncVisuals());
+      ro.observe(timeline);
+    }
 
     // Initialize immediately on load
     setActive(0);
@@ -1719,7 +1725,7 @@ res = httpx.post(
           (row) => `
             <div class="compare-row" role="row">
               <div class="compare-cell compare-col-feature" role="rowheader">${row.feature}</div>
-              <div class="compare-cell compare-col-legacy" role="cell">${row.legacyHtml || row.legacy}</div>
+              <div class="compare-cell compare-col-legacy" data-legacy-label="${data.heading}" role="cell">${row.legacyHtml || row.legacy}</div>
               <div class="compare-cell compare-col-ready" role="cell">${row.ready}</div>
             </div>
           `
@@ -1773,9 +1779,46 @@ res = httpx.post(
   }
 
   /* ========================================================================
-     7. Boot
+     7. Mobile Navigation Drawer
+     ======================================================================== */
+  function initMobileMenu() {
+    const btn = document.getElementById('mobileMenuBtn');
+    const drawer = document.getElementById('mobileNavDrawer');
+    if (!btn || !drawer) return;
+
+    function setOpen(open) {
+      btn.classList.toggle('is-open', open);
+      drawer.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+    }
+
+    btn.addEventListener('click', () => {
+      setOpen(!drawer.classList.contains('is-open'));
+    });
+
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
+        setOpen(false);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 680 && drawer.classList.contains('is-open')) {
+        setOpen(false);
+      }
+    });
+  }
+
+  /* ========================================================================
+     8. Boot
      ======================================================================== */
   function start() {
+    initMobileMenu();
     initPlayground();
     initExplorer();
     initStepsTimeline();
