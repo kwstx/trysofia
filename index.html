@@ -432,6 +432,103 @@
       </div>
     </section>
 
+    <!-- Migration Comparison Table: From Twilio / From GoHighLevel -->
+    <section class="compare-section" id="compare" aria-label="Migration comparison">
+      <div class="compare-wrap">
+        <div class="compare-glow" aria-hidden="true"></div>
+
+        <div class="compare-card">
+          <div class="compare-topbar">
+            <div class="compare-tabs" role="tablist" aria-label="Compare migration source">
+              <button
+                class="compare-tab active"
+                data-compare-source="twilio"
+                type="button"
+                role="tab"
+                aria-selected="true"
+              >
+                From Twilio
+              </button>
+              <button
+                class="compare-tab"
+                data-compare-source="ghl"
+                type="button"
+                role="tab"
+                aria-selected="false"
+              >
+                From GoHighLevel
+              </button>
+            </div>
+
+            <a href="#api-reference" class="compare-guide-btn">See full guide</a>
+          </div>
+
+          <div class="compare-table-scroll">
+            <div class="compare-table" role="table" aria-label="Feature comparison">
+              <div class="compare-row compare-row-head" role="row">
+                <div class="compare-cell compare-col-feature" role="columnheader"></div>
+                <div class="compare-cell compare-col-legacy" role="columnheader" id="compareLegacyHeading">
+                  On Twilio
+                </div>
+                <div class="compare-cell compare-col-ready" role="columnheader">
+                  <span class="compare-ready-dot" aria-hidden="true"></span>
+                  <span>On Ready</span>
+                </div>
+              </div>
+
+              <div class="compare-body" id="compareTableBody" role="rowgroup">
+                <div class="compare-row" role="row">
+                  <div class="compare-cell compare-col-feature" role="rowheader">Registration</div>
+                  <div class="compare-cell compare-col-legacy" role="cell">About six API steps, and you write the campaign</div>
+                  <div class="compare-cell compare-col-ready" role="cell">One call, and we file the rest</div>
+                </div>
+                <div class="compare-row" role="row">
+                  <div class="compare-cell compare-col-feature" role="rowheader">Opt-in page</div>
+                  <div class="compare-cell compare-col-legacy" role="cell">You build and host it</div>
+                  <div class="compare-cell compare-col-ready" role="cell">We host it for you</div>
+                </div>
+                <div class="compare-row" role="row">
+                  <div class="compare-cell compare-col-feature" role="rowheader">Numbers</div>
+                  <div class="compare-cell compare-col-legacy" role="cell">Twilio numbers</div>
+                  <div class="compare-cell compare-col-ready" role="cell">New numbers today, or we port yours</div>
+                </div>
+                <div class="compare-row" role="row">
+                  <div class="compare-cell compare-col-feature" role="rowheader">Sending number</div>
+                  <div class="compare-cell compare-col-legacy" role="cell">A Messaging Service you set up and tune</div>
+                  <div class="compare-cell compare-col-ready" role="cell">Local number matching, an add-on you switch on in Numbers</div>
+                </div>
+                <div class="compare-row" role="row">
+                  <div class="compare-cell compare-col-feature" role="rowheader">Webhooks</div>
+                  <div class="compare-cell compare-col-legacy" role="cell"><code class="compare-inline-code">StatusCallback</code>, plus a URL on each number</div>
+                  <div class="compare-cell compare-col-ready" role="cell">One webhook for every message event</div>
+                </div>
+                <div class="compare-row" role="row">
+                  <div class="compare-cell compare-col-feature" role="rowheader">Compliance</div>
+                  <div class="compare-cell compare-col-legacy" role="cell">STOP keywords handled</div>
+                  <div class="compare-cell compare-col-ready" role="cell">Every text checked before it sends</div>
+                </div>
+                <div class="compare-row" role="row">
+                  <div class="compare-cell compare-col-feature" role="rowheader">Testing</div>
+                  <div class="compare-cell compare-col-legacy" role="cell">Test credentials with magic numbers</div>
+                  <div class="compare-cell compare-col-ready" role="cell">Test keys that even simulate registration</div>
+                </div>
+                <div class="compare-row" role="row">
+                  <div class="compare-cell compare-col-feature" role="rowheader">Billing</div>
+                  <div class="compare-cell compare-col-legacy" role="cell">You bill your users yourself</div>
+                  <div class="compare-cell compare-col-ready" role="cell">Set each user's price, and we bill it through your Stripe or Whop</div>
+                </div>
+                <div class="compare-row" role="row">
+                  <div class="compare-cell compare-col-feature" role="rowheader">Support</div>
+                  <div class="compare-cell compare-col-legacy" role="cell">Tickets and chat</div>
+                  <div class="compare-cell compare-col-ready" role="cell">A shared Slack channel with our team, once you're onboarded</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Fifth Section: Common Questions (FAQ) -->
     <section class="faq-section" id="faq" aria-labelledby="faqTitle">
       <div class="faq-header">
@@ -595,6 +692,6 @@
     </section>
   </main>
 
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

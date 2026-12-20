@@ -1598,7 +1598,150 @@ res = httpx.post(
   }
 
   /* ========================================================================
-     5. Interactive FAQ Accordion
+     5. Interactive Migration Comparison Table (From Twilio / From GoHighLevel)
+     ======================================================================== */
+  const COMPARE_DATA = {
+    twilio: {
+      heading: 'On Twilio',
+      rows: [
+        {
+          feature: 'Registration',
+          legacy: 'About six API steps, and you write the campaign',
+          ready: 'One call, and we file the rest',
+        },
+        {
+          feature: 'Opt-in page',
+          legacy: 'You build and host it',
+          ready: 'We host it for you',
+        },
+        {
+          feature: 'Numbers',
+          legacy: 'Twilio numbers',
+          ready: 'New numbers today, or we port yours',
+        },
+        {
+          feature: 'Sending number',
+          legacy: 'A Messaging Service you set up and tune',
+          ready: 'Local number matching, an add-on you switch on in Numbers',
+        },
+        {
+          feature: 'Webhooks',
+          legacyHtml: '<code class="compare-inline-code">StatusCallback</code>, plus a URL on each number',
+          ready: 'One webhook for every message event',
+        },
+        {
+          feature: 'Compliance',
+          legacy: 'STOP keywords handled',
+          ready: 'Every text checked before it sends',
+        },
+        {
+          feature: 'Testing',
+          legacy: 'Test credentials with magic numbers',
+          ready: 'Test keys that even simulate registration',
+        },
+        {
+          feature: 'Billing',
+          legacy: 'You bill your users yourself',
+          ready: "Set each user's price, and we bill it through your Stripe or Whop",
+        },
+        {
+          feature: 'Support',
+          legacy: 'Tickets and chat',
+          ready: "A shared Slack channel with our team, once you're onboarded",
+        },
+      ],
+    },
+    ghl: {
+      heading: 'On GoHighLevel',
+      rows: [
+        {
+          feature: 'Registration',
+          legacy: 'Manual LC Phone forms inside each sub-account',
+          ready: 'One call, and we file the rest',
+        },
+        {
+          feature: 'Opt-in page',
+          legacy: 'Built in Funnels per sub-account',
+          ready: 'We host it for you',
+        },
+        {
+          feature: 'Numbers',
+          legacy: 'LC Phone numbers tied to GoHighLevel',
+          ready: 'New numbers today, or we port yours',
+        },
+        {
+          feature: 'Sending number',
+          legacy: 'One default number per location',
+          ready: 'Local number matching, an add-on you switch on in Numbers',
+        },
+        {
+          feature: 'Webhooks',
+          legacy: 'Workflow webhooks configured per sub-account',
+          ready: 'One webhook for every message event',
+        },
+        {
+          feature: 'Compliance',
+          legacy: 'Basic opt-out keywords and manual DND',
+          ready: 'Every text checked before it sends',
+        },
+        {
+          feature: 'Testing',
+          legacy: 'Test against live sub-accounts',
+          ready: 'Test keys that even simulate registration',
+        },
+        {
+          feature: 'Billing',
+          legacy: 'Rebilling locked to GHL SaaS Mode',
+          ready: "Set each user's price, and we bill it through your Stripe or Whop",
+        },
+        {
+          feature: 'Support',
+          legacy: 'Tickets and chat',
+          ready: "A shared Slack channel with our team, once you're onboarded",
+        },
+      ],
+    },
+  };
+
+  function initCompareTable() {
+    const tabs = Array.from(document.querySelectorAll('[data-compare-source]'));
+    const headingEl = document.getElementById('compareLegacyHeading');
+    const bodyEl = document.getElementById('compareTableBody');
+    if (tabs.length === 0 || !headingEl || !bodyEl) return;
+
+    function renderSource(sourceKey) {
+      const data = COMPARE_DATA[sourceKey];
+      if (!data) return;
+
+      headingEl.textContent = data.heading;
+      bodyEl.innerHTML = data.rows
+        .map(
+          (row) => `
+            <div class="compare-row" role="row">
+              <div class="compare-cell compare-col-feature" role="rowheader">${row.feature}</div>
+              <div class="compare-cell compare-col-legacy" role="cell">${row.legacyHtml || row.legacy}</div>
+              <div class="compare-cell compare-col-ready" role="cell">${row.ready}</div>
+            </div>
+          `
+        )
+        .join('');
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const source = tab.dataset.compareSource;
+        tabs.forEach((t) => {
+          const isActive = t === tab;
+          t.classList.toggle('active', isActive);
+          t.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+        renderSource(source);
+      });
+    });
+  }
+
+  /* ========================================================================
+     6. Interactive FAQ Accordion
      ======================================================================== */
   function initFaqAccordion() {
     const list = document.getElementById('faqList');
@@ -1630,12 +1773,13 @@ res = httpx.post(
   }
 
   /* ========================================================================
-     6. Boot
+     7. Boot
      ======================================================================== */
   function start() {
     initPlayground();
     initExplorer();
     initStepsTimeline();
+    initCompareTable();
     initFaqAccordion();
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
